@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_analytic_accounts
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_analytic_accounts
+msgid "Analytic Accounts"
+msgstr "الحسابات التحليلية"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_attributes
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_attributes
+msgid "Attributes"
+msgstr "الخصائص"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_contact_tags
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_contact_tags
+msgid "Contact Tags"
+msgstr "علامات جهات الاتصال"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_contacts
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_contacts
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_contract_stages
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_contract_stages
+msgid "Contract Stages"
+msgstr "مراحل العقود"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_contract_templates
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_contract_templates
+msgid "Contract Templates"
+msgstr "قوالب العقود"
+
+#. module: contracting_management
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_section_contracts
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: contracting_management
+#: model:ir.ui.menu,name:contracting_management.menu_master_data
+msgid "Master Data"
+msgstr "البيانات الأساسية"
+
+#. module: contracting_management
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_section_partners
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_payment_terms
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_payment_terms
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_product_categories
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_product_categories
+msgid "Product Categories"
+msgstr "فئات المنتجات"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_product_tags
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_product_tags
+msgid "Product Tags"
+msgstr "علامات المنتجات"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_product_variants
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_product_variants
+msgid "Product Variants"
+msgstr "متغيرات المنتجات"
+
+#. module: contracting_management
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_section_products
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_products
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_unit_categories
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_unit_categories
+msgid "Unit Categories"
+msgstr "فئات الوحدات"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_units
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_units
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: contracting_management
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_section_units_of_measure
+msgid "Units of Measure"
+msgstr "وحدات القياس"
+
+#. module: contracting_management
+#: model:ir.actions.act_window,name:contracting_management.action_master_data_variation_reasons
+#: model:ir.ui.menu,name:contracting_management.menu_master_data_variation_reasons
+msgid "Variation Reasons"
+msgstr "أسباب التغيير"

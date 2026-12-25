@@ -4,36 +4,38 @@
 
         <!--
             Inventory access hierarchy:
-            User -> Operator -> Coordinator -> Supervisor -> Administrator
+            User -> Operator -> Coordinator -> Supervisor -> Supervisor Financial -> Administrator
         -->
 
         <record id="group_stock_operator" model="res.groups">
             <field name="name">Operator</field>
-            <field name="sequence">20</field>
-            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="category_id" ref="base.module_category_inventory_inventory"/>
             <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
         </record>
 
         <record id="group_stock_coordinator" model="res.groups">
             <field name="name">Coordinator</field>
-            <field name="sequence">30</field>
-            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="category_id" ref="base.module_category_inventory_inventory"/>
             <field name="implied_ids" eval="[(4, ref('stock_enhancement.group_stock_operator'))]"/>
         </record>
 
         <record id="group_stock_supervisor" model="res.groups">
             <field name="name">Supervisor</field>
-            <field name="sequence">40</field>
-            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="category_id" ref="base.module_category_inventory_inventory"/>
             <field name="implied_ids" eval="[(4, ref('stock_enhancement.group_stock_coordinator'))]"/>
         </record>
 
-        <!-- Keep the standard Inventory Administrator group, but place it last. -->
+        <record id="group_supervisor_financial" model="res.groups">
+            <field name="name">Supervisor Financial</field>
+            <field name="category_id" ref="base.module_category_inventory_inventory"/>
+            <field name="implied_ids" eval="[Command.link(ref('group_stock_supervisor')), Command.link(ref('product.group_product_manager'))]"/>
+        </record>
+
+        <!-- Keep the standard Inventory Administrator group at the top of the access hierarchy. -->
         <record id="stock.group_stock_manager" model="res.groups">
-            <field name="sequence">50</field>
             <field name="implied_ids" eval="[
                 (3, ref('stock.group_stock_user')),
-                (4, ref('stock_enhancement.group_stock_supervisor'))
+                (4, ref('group_supervisor_financial'))
             ]"/>
         </record>
 

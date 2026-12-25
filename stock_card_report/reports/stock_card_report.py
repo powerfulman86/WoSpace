@@ -32,12 +32,6 @@ class StockCardView(models.TransientModel):
             name = "{} ({})".format(name, self.picking_id.origin)
         return name
 
-    def name_get(self):
-        result = []
-        for rec in self:
-            result.append((rec.id, rec._get_line_display_name()))
-        return result
-
     @api.depends("reference", "picking_id", "picking_id.origin")
     def _compute_display_name(self):
         for rec in self:
@@ -72,12 +66,12 @@ class StockCardReportLine(models.TransientModel):
     picking_id = fields.Many2one(comodel_name="stock.picking", string="Picking", readonly=True)
     move_id = fields.Many2one(comodel_name="stock.move", string="Stock Move", readonly=True)
 
-    def name_get(self):
-        result = []
+    @api.depends("display_reference", "reference", "product_id.display_name")
+    def _compute_display_name(self):
         for rec in self:
-            name = rec.display_reference or rec.reference or rec.product_id.display_name or "Stock Card Line"
-            result.append((rec.id, name))
-        return result
+            rec.display_name = (
+                rec.display_reference or rec.reference or rec.product_id.display_name or "Stock Card Line"
+            )
 
 
 class StockCardReport(models.TransientModel):

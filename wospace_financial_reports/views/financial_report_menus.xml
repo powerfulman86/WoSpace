@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_balance_sheet" model="ir.actions.client">
+        <field name="name">Balance Sheet</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-balance-sheet</field>
+        <field name="params" eval="{'report': 'balance_sheet'}"/>
+    </record>
+    <record id="action_profit_loss" model="ir.actions.client">
+        <field name="name">Profit and Loss</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-profit-loss</field>
+        <field name="params" eval="{'report': 'profit_loss'}"/>
+    </record>
+    <record id="action_cash_flow" model="ir.actions.client">
+        <field name="name">Cash Flow Statement</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-cash-flow</field>
+        <field name="params" eval="{'report': 'cash_flow'}"/>
+    </record>
+    <record id="action_executive_summary" model="ir.actions.client">
+        <field name="name">Executive Summary</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-executive-summary</field>
+        <field name="params" eval="{'report': 'executive_summary'}"/>
+    </record>
+    <record id="action_trial_balance" model="ir.actions.client">
+        <field name="name">Trial Balance</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-trial-balance</field>
+        <field name="params" eval="{'report': 'trial_balance'}"/>
+    </record>
+    <record id="action_general_ledger" model="ir.actions.client">
+        <field name="name">General Ledger</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-general-ledger</field>
+        <field name="params" eval="{'report': 'general_ledger'}"/>
+    </record>
+    <record id="action_partner_ledger" model="ir.actions.client">
+        <field name="name">Partner Ledger</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-partner-ledger</field>
+        <field name="params" eval="{'report': 'partner_ledger'}"/>
+    </record>
+    <record id="action_aged_receivable" model="ir.actions.client">
+        <field name="name">Aged Receivable</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-aged-receivable</field>
+        <field name="params" eval="{'report': 'aged_receivable'}"/>
+    </record>
+    <record id="action_aged_payable" model="ir.actions.client">
+        <field name="name">Aged Payable</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-aged-payable</field>
+        <field name="params" eval="{'report': 'aged_payable'}"/>
+    </record>
+    <record id="action_tax_return" model="ir.actions.client">
+        <field name="name">Tax Return</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-tax-return</field>
+        <field name="params" eval="{'report': 'tax_return'}"/>
+    </record>
+    <record id="action_tax_summary" model="ir.actions.client">
+        <field name="name">Tax Summary</field>
+        <field name="tag">wospace_financial_report</field>
+        <field name="path">report-tax-summary</field>
+        <field name="params" eval="{'report': 'tax_summary'}"/>
+    </record>
+
+    <menuitem id="menu_root" name="Interactive Reports" parent="account.menu_finance_reports"
+              groups="account.group_account_readonly" sequence="1"/>
+    <menuitem id="menu_balance_sheet" parent="menu_root" action="action_balance_sheet" sequence="10"/>
+    <menuitem id="menu_profit_loss" parent="menu_root" action="action_profit_loss" sequence="20"/>
+    <menuitem id="menu_cash_flow" parent="menu_root" action="action_cash_flow" sequence="30"/>
+    <menuitem id="menu_executive_summary" parent="menu_root" action="action_executive_summary" sequence="40"/>
+    <menuitem id="menu_trial_balance" parent="menu_root" action="action_trial_balance" sequence="50"/>
+    <menuitem id="menu_general_ledger" parent="menu_root" action="action_general_ledger" sequence="60"/>
+    <menuitem id="menu_partner_ledger" parent="menu_root" action="action_partner_ledger" sequence="70"/>
+    <menuitem id="menu_aged_receivable" parent="menu_root" action="action_aged_receivable" sequence="80"/>
+    <menuitem id="menu_aged_payable" parent="menu_root" action="action_aged_payable" sequence="90"/>
+    <menuitem id="menu_tax_return" parent="menu_root" action="action_tax_return" sequence="100"/>
+    <menuitem id="menu_tax_summary" parent="menu_root" action="action_tax_summary" sequence="110"/>
+</odoo>

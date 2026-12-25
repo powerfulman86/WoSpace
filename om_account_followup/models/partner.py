@@ -1,6 +1,5 @@
 from functools import reduce
 from markupsafe import Markup, escape
-from lxml import etree
 from odoo import api, fields, models, _
 from datetime import datetime
 from odoo.exceptions import ValidationError
@@ -10,18 +9,19 @@ from odoo.tools.misc import formatLang
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
-    def fields_view_get(self, view_id=None, view_type='form', toolbar=False,
-                        submenu=False):
-        res = super(ResPartner, self).fields_view_get(
-            view_id=view_id, view_type=view_type, toolbar=toolbar,
-            submenu=submenu)
+    @api.model
+    def _get_view_cache_key(self, view_id=None, view_type='form', **options):
+        # The follow-up tab is moved depending on the context, so it must be part of the cache key.
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        return key + (bool(self.env.context.get('Followupfirst')),)
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id, view_type, **options)
         if view_type == 'form' and self.env.context.get('Followupfirst'):
-            doc = etree.XML(res['arch'], parser=None, base_url=None)
-            first_node = doc.xpath("//page[@name='followup_tab']")
-            root = first_node[0].getparent()
-            root.insert(0, first_node[0])
-            res['arch'] = etree.tostring(doc, encoding="utf-8")
-        return res
+            for page in arch.xpath("//page[@name='followup_tab']"):
+                page.getparent().insert(0, page)
+        return arch, view
 
     def _get_latest(self):
         company = self.env.company
@@ -149,7 +149,7 @@ class ResPartner(models.Model):
     def get_followup_table_html(self):
         self.ensure_one()
         partner = self.commercial_partner_id
-        followup_table = ''
+        followup_table = Markup('')
         if partner.unreconciled_aml_ids:
             company = self.env.company
             current_date = fields.Date.today()
@@ -159,43 +159,41 @@ class ResPartner(models.Model):
             for currency_dict in final_res:
                 currency = currency_dict.get('line', [
                     {'currency_id': company.currency_id}])[0]['currency_id']
-                followup_table += '''
-                <table border="2" width=100%%>
+                followup_table += Markup("""
+                <table border="2" width="100%%">
                 <tr>
-                    <td>''' + _("Invoice Date") + '''</td>
-                    <td>''' + _("Description") + '''</td>
-                    <td>''' + _("Reference") + '''</td>
-                    <td>''' + _("Due Date") + '''</td>
-                    <td>''' + _("Amount") + " (%s)" % (
-                    currency.symbol) + '''</td>
-                    <td>''' + _("Lit.") + '''</td>
+                    <td>%s</td>
+                    <td>%s</td>
+                    <td>%s</td>
+                    <td>%s</td>
+                    <td>%s (%s)</td>
+                    <td>%s</td>
                 </tr>
-                '''
+                """) % (
+                    _("Invoice Date"), _("Description"), _("Reference"),
+                    _("Due Date"), _("Amount"), currency.symbol, _("Lit."),
+                )
                 total = 0
                 for aml in currency_dict['line']:
                     total += aml['balance']
-                    strbegin = "<TD>"
-                    strend = "</TD>"
+                    cell = Markup("<TD>%s</TD>")
                     date = aml['date_maturity'] or aml['date']
                     # date = datetime.strptime(date, "%d/%m/%Y").date()
                     if date <= current_date and aml['balance'] > 0:
-                        strbegin = "<TD><B>"
-                        strend = "</B></TD>"
-                    followup_table += "<TR>" + strbegin + str(aml['date']) + \
-                                      strend + strbegin + aml['name'] + \
-                                      strend + strbegin + \
-                                      (aml['ref'] or '') + strend + \
-                                      strbegin + str(date) + strend + \
-                                      strbegin + str(aml['balance']) + \
-                                      strend + "</TR>"
+                        cell = Markup("<TD><B>%s</B></TD>")
+                    followup_table += Markup("<TR>%s</TR>") % Markup("").join(
+                        cell % value for value in (
+                            aml['date'], aml['name'] or '', aml['ref'] or '',
+                            date, aml['balance'],
+                        )
+                    )
 
                 total = reduce(lambda x, y: x + y['balance'],
                                currency_dict['line'], 0.00)
                 total = formatLang(self.env, total, currency_obj=currency)
-                followup_table += '''<tr> </tr>
+                followup_table += Markup("""<tr> </tr>
                                 </table>
-                                <center>''' + _(
-                    "Amount due") + ''' : %s </center>''' % (total)
+                                <center>%s : %s </center>""") % (_("Amount due"), total)
         return followup_table
 
     def write(self, vals):

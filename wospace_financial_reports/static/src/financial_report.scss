@@ -1,0 +1,83 @@
+.o_wfr {
+    .o_wfr_page {
+        background: $o-view-background-color;
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        padding: map-get($spacers, 4);
+    }
+
+    .o_wfr_search {
+        width: 260px;
+    }
+
+    .table > :not(caption) > * > * {
+        background: transparent;
+        vertical-align: middle;
+    }
+
+    thead th {
+        border-bottom: 1px solid $border-color;
+        white-space: nowrap;
+    }
+
+    .o_wfr_number {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_wfr_toggle,
+    .o_wfr_value {
+        color: inherit;
+        font-weight: inherit;
+        text-align: start;
+        text-decoration: none;
+    }
+
+    .o_wfr_clickable .o_wfr_value:hover,
+    .o_wfr_toggle:hover {
+        text-decoration: underline;
+    }
+
+    .o_wfr_leaf {
+        // Lines up with names that have a fold arrow in front.
+        margin-inline-start: 1.3em;
+    }
+
+    .o_rtl & .o_wfr_caret {
+        transform: scaleX(-1);
+    }
+
+    @for $level from 1 through 6 {
+        .o_wfr_level_#{$level} .o_wfr_name {
+            padding-inline-start: #{$level * 1.25}rem;
+        }
+    }
+
+    .o_wfr_section,
+    .o_wfr_total {
+        font-weight: $font-weight-bold;
+
+        > td {
+            background: rgba($secondary, 0.35);
+        }
+    }
+
+    .o_wfr_subtotal {
+        font-weight: $font-weight-bold;
+    }
+
+    .o_wfr_total > td {
+        border-top: 1px solid $border-color;
+    }
+
+    .o_wfr_opening {
+        font-style: italic;
+    }
+}
+
+.o_wfr_date_label {
+    min-width: 3.5rem;
+}
+
+.o_wfr_filters {
+    min-width: 300px;
+}

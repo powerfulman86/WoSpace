@@ -5,8 +5,13 @@
     'author': 'My Company',
     'website': 'https://www.yourcompany.com',
     'category': 'Supply Chain/Purchase',
-    'version': '0.1',
-    'depends': ['purchase'],
-    'data': ['security/ir_rule.xml', 'views/views.xml', 'views/templates.xml'],
+    'version': '18.0.1.2.0',
+    'depends': ['purchase_stock', 'base_enhancement'],
+    'data': [
+        'report/order_line_number_templates.xml',
+        'views/order_line_number_views.xml',
+        'security/ir_rule.xml',
+             'security/ir.model.access.csv',
+             'views/supervisor_menus.xml', 'views/master_data_menus.xml', 'views/views.xml', 'views/templates.xml'],
     'demo': ['demo/demo.xml'],
 }

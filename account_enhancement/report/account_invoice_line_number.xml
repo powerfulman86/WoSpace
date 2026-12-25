@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_invoice_document_line_number" inherit_id="account.report_invoice_document">
+        <xpath expr="//table[@name='invoice_line_table']//th[@name='th_description']" position="before">
+            <th scope="col">#</th>
+        </xpath>
+        <xpath expr="//table[@name='invoice_line_table']//t[@t-foreach='lines']" position="before">
+            <t t-set="detail_number" t-value="0"/>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']" position="before">
+            <t t-set="detail_number" t-value="detail_number + 1"/>
+            <td t-out="detail_number"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Every master data list of the application, for its first user level.
+        The context keys make the standard views read-only; `master_data_readonly` also
+        removes archiving, reordering and the header buttons (see base_enhancement).
+    -->
+    <record id="action_master_data_chart_of_accounts" model="ir.actions.act_window">
+        <field name="name">Chart of Accounts</field>
+        <field name="res_model">account.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_list"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_account_groups" model="ir.actions.act_window">
+        <field name="name">Account Groups</field>
+        <field name="res_model">account.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_group_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_account_tags" model="ir.actions.act_window">
+        <field name="name">Account Tags</field>
+        <field name="res_model">account.account.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.account_tag_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_journals" model="ir.actions.act_window">
+        <field name="name">Journals</field>
+        <field name="res_model">account.journal</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_journal_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_journal_groups" model="ir.actions.act_window">
+        <field name="name">Journal Groups</field>
+        <field name="res_model">account.journal.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_journal_group_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_fiscal_years" model="ir.actions.act_window">
+        <field name="name">Fiscal Years</field>
+        <field name="res_model">account.fiscal.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="om_fiscal_year.view_account_fiscal_year_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_currencies" model="ir.actions.act_window">
+        <field name="name">Currencies</field>
+        <field name="res_model">res.currency</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_currency_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True, 'active_test': False}</field>
+    </record>
+
+    <record id="action_master_data_taxes" model="ir.actions.act_window">
+        <field name="name">Taxes</field>
+        <field name="res_model">account.tax</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.account_tax_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_tax_groups" model="ir.actions.act_window">
+        <field name="name">Tax Groups</field>
+        <field name="res_model">account.tax.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_tax_group_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_fiscal_positions" model="ir.actions.act_window">
+        <field name="name">Fiscal Positions</field>
+        <field name="res_model">account.fiscal.position</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_position_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_payment_terms" model="ir.actions.act_window">
+        <field name="name">Payment Terms</field>
+        <field name="res_model">account.payment.term</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_payment_term_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_incoterms" model="ir.actions.act_window">
+        <field name="name">Incoterms</field>
+        <field name="res_model">account.incoterms</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_incoterms_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_cash_roundings" model="ir.actions.act_window">
+        <field name="name">Cash Roundings</field>
+        <field name="res_model">account.cash.rounding</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.rounding_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_follow_up_levels" model="ir.actions.act_window">
+        <field name="name">Follow-up Levels</field>
+        <field name="res_model">followup.followup</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="om_account_followup.view_om_account_followup_followup_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_customers" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_partner_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True, 'search_default_customer': 1}</field>
+    </record>
+
+    <record id="action_master_data_vendors" model="ir.actions.act_window">
+        <field name="name">Vendors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_partner_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True, 'search_default_supplier': 1}</field>
+    </record>
+
+    <record id="action_master_data_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_template_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_categories" model="ir.actions.act_window">
+        <field name="name">Product Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_category_list_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_bank_list" model="ir.actions.act_window">
+        <field name="name">Bank List</field>
+        <field name="res_model">res.bank</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_res_bank_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_bank_accounts" model="ir.actions.act_window">
+        <field name="name">Bank Accounts</field>
+        <field name="res_model">res.partner.bank</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_partner_bank_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_reconciliation_models" model="ir.actions.act_window">
+        <field name="name">Reconciliation Models</field>
+        <field name="res_model">account.reconcile.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_account_reconcile_model_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_analytic_accounts" model="ir.actions.act_window">
+        <field name="name">Analytic Accounts</field>
+        <field name="res_model">account.analytic.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="analytic.view_account_analytic_account_list"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_analytic_plans" model="ir.actions.act_window">
+        <field name="name">Analytic Plans</field>
+        <field name="res_model">account.analytic.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="analytic.account_analytic_plan_tree_view"/>
+        <field name="domain">[('parent_id', '=', False)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_distribution_models" model="ir.actions.act_window">
+        <field name="name">Distribution Models</field>
+        <field name="res_model">account.analytic.distribution.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="analytic.account_analytic_distribution_model_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_asset_categories" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">account.asset.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="om_account_asset.view_account_asset_category_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_budgetary_positions" model="ir.actions.act_window">
+        <field name="name">Budgetary Positions</field>
+        <field name="res_model">account.budget.post</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="om_account_budget.view_budget_post_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_recurring_templates" model="ir.actions.act_window">
+        <field name="name">Recurring Templates</field>
+        <field name="res_model">account.recurring.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="om_recurring_payments.view_account_recurring_template_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <menuitem id="menu_master_data" name="Master Data" parent="account.menu_finance"
+              groups="account.group_account_invoice,account.group_account_readonly" sequence="34"/>
+
+    <menuitem id="menu_master_data_section_accounts" name="Accounts" parent="menu_master_data" sequence="10"/>
+    <menuitem id="menu_master_data_chart_of_accounts" parent="menu_master_data_section_accounts" action="action_master_data_chart_of_accounts" sequence="10"/>
+    <menuitem id="menu_master_data_account_groups" parent="menu_master_data_section_accounts" action="action_master_data_account_groups" sequence="20"/>
+    <menuitem id="menu_master_data_account_tags" parent="menu_master_data_section_accounts" action="action_master_data_account_tags" sequence="30"/>
+    <menuitem id="menu_master_data_journals" parent="menu_master_data_section_accounts" action="action_master_data_journals" sequence="40"/>
+    <menuitem id="menu_master_data_journal_groups" parent="menu_master_data_section_accounts" action="action_master_data_journal_groups" sequence="50"/>
+    <menuitem id="menu_master_data_fiscal_years" parent="menu_master_data_section_accounts" action="action_master_data_fiscal_years" sequence="60"
+              groups="om_fiscal_year.group_fiscal_year"/>
+    <menuitem id="menu_master_data_currencies" parent="menu_master_data_section_accounts" action="action_master_data_currencies" sequence="70"/>
+
+    <menuitem id="menu_master_data_section_taxes_and_terms" name="Taxes and Terms" parent="menu_master_data" sequence="20"/>
+    <menuitem id="menu_master_data_taxes" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_taxes" sequence="10"/>
+    <menuitem id="menu_master_data_tax_groups" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_tax_groups" sequence="20"/>
+    <menuitem id="menu_master_data_fiscal_positions" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_fiscal_positions" sequence="30"/>
+    <menuitem id="menu_master_data_payment_terms" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_payment_terms" sequence="40"/>
+    <menuitem id="menu_master_data_incoterms" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_incoterms" sequence="50"/>
+    <menuitem id="menu_master_data_cash_roundings" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_cash_roundings" sequence="60"
+              groups="account.group_cash_rounding"/>
+    <menuitem id="menu_master_data_follow_up_levels" parent="menu_master_data_section_taxes_and_terms" action="action_master_data_follow_up_levels" sequence="70"/>
+
+    <menuitem id="menu_master_data_section_partners" name="Partners" parent="menu_master_data" sequence="30"/>
+    <menuitem id="menu_master_data_customers" parent="menu_master_data_section_partners" action="action_master_data_customers" sequence="10"/>
+    <menuitem id="menu_master_data_vendors" parent="menu_master_data_section_partners" action="action_master_data_vendors" sequence="20"/>
+    <menuitem id="menu_master_data_products" parent="menu_master_data_section_partners" action="action_master_data_products" sequence="30"/>
+    <menuitem id="menu_master_data_product_categories" parent="menu_master_data_section_partners" action="action_master_data_product_categories" sequence="40"/>
+
+    <menuitem id="menu_master_data_section_banks" name="Banks" parent="menu_master_data" sequence="40"/>
+    <menuitem id="menu_master_data_bank_list" parent="menu_master_data_section_banks" action="action_master_data_bank_list" sequence="10"/>
+    <menuitem id="menu_master_data_bank_accounts" parent="menu_master_data_section_banks" action="action_master_data_bank_accounts" sequence="20"/>
+    <menuitem id="menu_master_data_reconciliation_models" parent="menu_master_data_section_banks" action="action_master_data_reconciliation_models" sequence="30"/>
+
+    <menuitem id="menu_master_data_section_analytic_accounting" name="Analytic Accounting" parent="menu_master_data" sequence="50"/>
+    <menuitem id="menu_master_data_analytic_accounts" parent="menu_master_data_section_analytic_accounting" action="action_master_data_analytic_accounts" sequence="10"
+              groups="analytic.group_analytic_accounting"/>
+    <menuitem id="menu_master_data_analytic_plans" parent="menu_master_data_section_analytic_accounting" action="action_master_data_analytic_plans" sequence="20"
+              groups="analytic.group_analytic_accounting"/>
+    <menuitem id="menu_master_data_distribution_models" parent="menu_master_data_section_analytic_accounting" action="action_master_data_distribution_models" sequence="30"
+              groups="analytic.group_analytic_accounting"/>
+
+    <menuitem id="menu_master_data_section_assets_and_budgets" name="Assets and Budgets" parent="menu_master_data" sequence="60"/>
+    <menuitem id="menu_master_data_asset_categories" parent="menu_master_data_section_assets_and_budgets" action="action_master_data_asset_categories" sequence="10"/>
+    <menuitem id="menu_master_data_budgetary_positions" parent="menu_master_data_section_assets_and_budgets" action="action_master_data_budgetary_positions" sequence="20"/>
+    <menuitem id="menu_master_data_recurring_templates" parent="menu_master_data_section_assets_and_budgets" action="action_master_data_recurring_templates" sequence="30"/>
+</odoo>

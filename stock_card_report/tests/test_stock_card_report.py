@@ -1,14 +1,11 @@
 # Copyright 2019 Ecosoft Co., Ltd. (http://ecosoft.co.th)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-import logging
-import time
 from datetime import date
+from zipfile import is_zipfile
 
 from odoo.tests import common
-from odoo.tools import test_reports
-
-_logger = logging.getLogger(__name__)
+from odoo.addons.stock_card_report.controllers.main import StockCardReportXlsxController
 
 
 class TestStockCard(common.TransactionCase):
@@ -22,7 +19,8 @@ class TestStockCard(common.TransactionCase):
         self.product_A = self.env["product.product"].create(
             {
                 "name": "Product A",
-                "type": "product",
+                "type": "consu",
+                "is_storable": True,
                 "uom_id": uom_id,
                 "uom_po_id": uom_id,
             }
@@ -55,73 +53,31 @@ class TestStockCard(common.TransactionCase):
             }
         )
         picking.action_confirm()
-        picking.move_ids_without_package.quantity_done = 50.000
+        picking.move_ids_without_package.quantity = 50.000
         picking.button_validate()
 
-        self.model = self._getReportModel()
-
-        self.qweb_report_name = self._getQwebReportName()
-        self.xlsx_report_name = self._getXlsxReportName()
-        self.xlsx_action_name = self._getXlsxReportActionName()
-
-        self.report_title = self._getReportTitle()
-
-        self.base_filters = self._getBaseFilters()
-
-        self.report = self.model.create(self.base_filters)
-        self.report._compute_results()
+        self.report = self.env["report.stock.card.report"].create(
+            {"product_ids": [(6, 0, self.product_A.ids)], "location_id": self.location_1.id}
+        )
 
     def test_html(self):
-        test_reports.try_report(
-            self.env.cr,
-            self.env.uid,
-            self.qweb_report_name,
-            [self.report.id],
-            report_type="qweb-html",
-        )
+        html = self.report.get_html(given_context={"active_id": self.report.id})["html"]
+        self.assertIn(self.product_A.name, html)
 
     def test_qweb(self):
-        test_reports.try_report(
-            self.env.cr,
-            self.env.uid,
-            self.qweb_report_name,
-            [self.report.id],
-            report_type="qweb-pdf",
-        )
+        self.report.action_generate_lines()
+        action = self.env.ref("stock_card_report.action_stock_card_report_pdf")
+        html, report_format = action._render_qweb_html(action.report_name, self.report.ids)
+        self.assertEqual(report_format, "html")
+        self.assertIn(self.product_A.name.encode(), html)
 
     def test_xlsx(self):
-        test_reports.try_report(
-            self.env.cr,
-            self.env.uid,
-            self.xlsx_report_name,
-            [self.report.id],
-            report_type="xlsx",
-        )
+        output = StockCardReportXlsxController()._build_stock_card_xlsx(self.report)
+        self.assertTrue(is_zipfile(output))
 
     def test_print(self):
-        self.report.print_report("qweb")
-        self.report.print_report("xlsx")
-
-    def _getReportModel(self):
-        return self.env["report.stock.card.report"]
-
-    def _getQwebReportName(self):
-        return "stock_card_report.report_stock_card_report_pdf"
-
-    def _getXlsxReportName(self):
-        return "stock_card_report.report_stock_card_report_xlsx"
-
-    def _getXlsxReportActionName(self):
-        return "stock_card_report.action_report_stock_card_report_xlsx"
-
-    def _getReportTitle(self):
-        return "Stock Card Report"
-
-    def _getBaseFilters(self):
-        return {
-            "product_ids": [(6, 0, [self.product_A.id])],
-            "location_id": self.location_1.id,
-        }
+        self.assertEqual(self.report.print_report("qweb")["report_type"], "qweb-pdf")
+        self.assertEqual(self.report.print_report("xlsx")["type"], "ir.actions.act_url")
 
 
 class TestStockCardReport(common.TransactionCase):
@@ -135,7 +91,8 @@ class TestStockCardReport(common.TransactionCase):
         self.product_A = self.env["product.product"].create(
             {
                 "name": "Product A",
-                "type": "product",
+                "type": "consu",
+                "is_storable": True,
                 "uom_id": uom_id,
                 "uom_po_id": uom_id,
             }
@@ -143,7 +100,8 @@ class TestStockCardReport(common.TransactionCase):
         self.product_B = self.env["product.product"].create(
             {
                 "name": "Product B",
-                "type": "product",
+                "type": "consu",
+                "is_storable": True,
                 "uom_id": uom_id,
                 "uom_po_id": uom_id,
             }
@@ -176,7 +134,7 @@ class TestStockCardReport(common.TransactionCase):
             }
         )
         picking_1.action_confirm()
-        picking_1.move_ids_without_package.quantity_done = 50.000
+        picking_1.move_ids_without_package.quantity = 50.000
         picking_1.button_validate()
 
         picking_2 = self.env["stock.picking"].create(
@@ -198,7 +156,7 @@ class TestStockCardReport(common.TransactionCase):
             }
         )
         picking_2.action_confirm()
-        picking_2.move_ids_without_package.quantity_done = 100.000
+        picking_2.move_ids_without_package.quantity = 100.000
         picking_2.button_validate()
 
     def test_reports(self):
@@ -208,7 +166,8 @@ class TestStockCardReport(common.TransactionCase):
                 "location_id": self.location_1.id,
             }
         )
-        report._compute_results()
+        report.action_generate_lines()
+        self.assertEqual(sum(report.line_ids.mapped("product_in")), 150.0)
         report.print_report("qweb")
         report.print_report("xlsx")
 
@@ -223,35 +182,19 @@ class TestStockCardReport(common.TransactionCase):
         report.get_html(given_context={"active_id": report.id})
 
     def test_wizard_date_range(self):
-        date_range = self.env["date.range"]
-        self.type = self.env["date.range.type"].create(
-            {"name": "Month", "company_id": False, "allow_overlap": False}
-        )
-        dt = date_range.create(
-            {
-                "name": "FiscalYear",
-                "date_start": time.strftime("%Y-%m-01"),
-                "date_end": time.strftime("%Y-%m-28"),
-                "type_id": self.type.id,
-            }
-        )
+        warehouse = self.env.ref("stock.warehouse0")
         wizard = self.env["stock.card.report.wizard"].create(
             {
-                "date_range_id": dt.id,
-                "date_from": time.strftime("%Y-%m-28"),
-                "date_to": time.strftime("%Y-%m-01"),
-                "product_ids": [(6, 0, [self.product_A.id, self.product_B.id])],
-                "location_id": self.location_1.id,
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 1, 28),
+                "product_ids": [(6, 0, (self.product_A | self.product_B).ids)],
+                "warehouse_id": warehouse.id,
             }
         )
-        wizard._onchange_date_range_id()
-        self.assertEqual(
-            wizard.date_from, date(date.today().year, date.today().month, 1)
-        )
-        self.assertEqual(
-            wizard.date_to, date(date.today().year, date.today().month, 28)
-        )
-        wizard._export("qweb-pdf")
-        wizard.button_export_html()
-        wizard.button_export_pdf()
-        wizard.button_export_xlsx()
+        values = wizard._prepare_stock_card_report()
+        self.assertEqual(values["date_from"], wizard.date_from)
+        self.assertEqual(values["date_to"], wizard.date_to)
+        self.assertEqual(values["location_id"], warehouse.lot_stock_id.id)
+        self.assertEqual(wizard.button_export_html()["type"], "ir.actions.client")
+        self.assertEqual(wizard.button_export_pdf()["report_type"], "qweb-pdf")
+        self.assertEqual(wizard.button_export_xlsx()["type"], "ir.actions.act_url")

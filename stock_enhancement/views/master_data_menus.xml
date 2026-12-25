@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Every master data list of the application, for its first user level.
+        The context keys make the standard views read-only; `master_data_readonly` also
+        removes archiving, reordering and the header buttons (see base_enhancement).
+    -->
+    <!-- The standard list is the replenishment screen, with ordering buttons on each row. -->
+    <record id="view_orderpoint_master_data_list" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.master.data.list</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
+                <field name="location_id" groups="stock.group_stock_multi_locations"/>
+                <field name="route_id" optional="hide"/>
+                <field name="trigger"/>
+                <field name="product_min_qty"/>
+                <field name="product_max_qty"/>
+                <field name="qty_multiple" optional="hide"/>
+                <field name="product_uom_name" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_master_data_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_template_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_variants" model="ir.actions.act_window">
+        <field name="name">Product Variants</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_product_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_categories" model="ir.actions.act_window">
+        <field name="name">Product Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_category_list_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_attributes" model="ir.actions.act_window">
+        <field name="name">Attributes</field>
+        <field name="res_model">product.attribute</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.attribute_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_tags" model="ir.actions.act_window">
+        <field name="name">Product Tags</field>
+        <field name="res_model">product.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_tag_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_packagings" model="ir.actions.act_window">
+        <field name="name">Product Packagings</field>
+        <field name="res_model">product.packaging</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_packaging_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_lots_serial_numbers" model="ir.actions.act_window">
+        <field name="name">Lots / Serial Numbers</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.view_production_lot_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_barcode_nomenclatures" model="ir.actions.act_window">
+        <field name="name">Barcode Nomenclatures</field>
+        <field name="res_model">barcode.nomenclature</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="barcodes.view_barcode_nomenclature_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_warehouses" model="ir.actions.act_window">
+        <field name="name">Warehouses</field>
+        <field name="res_model">stock.warehouse</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.view_warehouse_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_locations" model="ir.actions.act_window">
+        <field name="name">Locations</field>
+        <field name="res_model">stock.location</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.view_location_tree2"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_operation_types" model="ir.actions.act_window">
+        <field name="name">Operation Types</field>
+        <field name="res_model">stock.picking.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.view_picking_type_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_storage_categories" model="ir.actions.act_window">
+        <field name="name">Storage Categories</field>
+        <field name="res_model">stock.storage.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.stock_storage_category_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_package_types" model="ir.actions.act_window">
+        <field name="name">Package Types</field>
+        <field name="res_model">stock.package.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.stock_package_type_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_routes" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">stock.route</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.stock_location_route_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_stock_rules" model="ir.actions.act_window">
+        <field name="name">Stock Rules</field>
+        <field name="res_model">stock.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock.view_stock_rule_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_putaway_rules" model="ir.actions.act_window">
+        <field name="name">Putaway Rules</field>
+        <field name="res_model">stock.putaway.rule</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="stock.stock_putaway_list"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_reordering_rules" model="ir.actions.act_window">
+        <field name="name">Reordering Rules</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_orderpoint_master_data_list"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_unit_categories" model="ir.actions.act_window">
+        <field name="name">Unit Categories</field>
+        <field name="res_model">uom.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="uom.product_uom_categ_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_units" model="ir.actions.act_window">
+        <field name="name">Units</field>
+        <field name="res_model">uom.uom</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="uom.product_uom_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <menuitem id="menu_master_data" name="Master Data" parent="stock.menu_stock_root"
+              groups="stock.group_stock_user" sequence="99"/>
+
+    <menuitem id="menu_master_data_section_products" name="Products" parent="menu_master_data" sequence="10"/>
+    <menuitem id="menu_master_data_products" parent="menu_master_data_section_products" action="action_master_data_products" sequence="10"/>
+    <menuitem id="menu_master_data_product_variants" parent="menu_master_data_section_products" action="action_master_data_product_variants" sequence="20"
+              groups="product.group_product_variant"/>
+    <menuitem id="menu_master_data_product_categories" parent="menu_master_data_section_products" action="action_master_data_product_categories" sequence="30"/>
+    <menuitem id="menu_master_data_attributes" parent="menu_master_data_section_products" action="action_master_data_attributes" sequence="40"
+              groups="product.group_product_variant"/>
+    <menuitem id="menu_master_data_product_tags" parent="menu_master_data_section_products" action="action_master_data_product_tags" sequence="50"/>
+    <menuitem id="menu_master_data_product_packagings" parent="menu_master_data_section_products" action="action_master_data_product_packagings" sequence="60"
+              groups="product.group_stock_packaging"/>
+    <menuitem id="menu_master_data_lots_serial_numbers" parent="menu_master_data_section_products" action="action_master_data_lots_serial_numbers" sequence="70"
+              groups="stock.group_production_lot"/>
+    <menuitem id="menu_master_data_barcode_nomenclatures" parent="menu_master_data_section_products" action="action_master_data_barcode_nomenclatures" sequence="80"/>
+
+    <menuitem id="menu_master_data_section_warehouses_and_locations" name="Warehouses and Locations" parent="menu_master_data" sequence="20"/>
+    <menuitem id="menu_master_data_warehouses" parent="menu_master_data_section_warehouses_and_locations" action="action_master_data_warehouses" sequence="10"/>
+    <menuitem id="menu_master_data_locations" parent="menu_master_data_section_warehouses_and_locations" action="action_master_data_locations" sequence="20"
+              groups="stock.group_stock_multi_locations"/>
+    <menuitem id="menu_master_data_operation_types" parent="menu_master_data_section_warehouses_and_locations" action="action_master_data_operation_types" sequence="30"/>
+    <menuitem id="menu_master_data_storage_categories" parent="menu_master_data_section_warehouses_and_locations" action="action_master_data_storage_categories" sequence="40"
+              groups="stock.group_stock_multi_locations"/>
+    <menuitem id="menu_master_data_package_types" parent="menu_master_data_section_warehouses_and_locations" action="action_master_data_package_types" sequence="50"
+              groups="stock.group_tracking_lot"/>
+
+    <menuitem id="menu_master_data_section_rules" name="Rules" parent="menu_master_data" sequence="30"/>
+    <menuitem id="menu_master_data_routes" parent="menu_master_data_section_rules" action="action_master_data_routes" sequence="10"
+              groups="stock.group_adv_location"/>
+    <menuitem id="menu_master_data_stock_rules" parent="menu_master_data_section_rules" action="action_master_data_stock_rules" sequence="20"
+              groups="stock.group_adv_location"/>
+    <menuitem id="menu_master_data_putaway_rules" parent="menu_master_data_section_rules" action="action_master_data_putaway_rules" sequence="30"
+              groups="stock.group_stock_multi_locations"/>
+    <menuitem id="menu_master_data_reordering_rules" parent="menu_master_data_section_rules" action="action_master_data_reordering_rules" sequence="40"/>
+
+    <menuitem id="menu_master_data_section_units_of_measure" name="Units of Measure" parent="menu_master_data" sequence="40"/>
+    <menuitem id="menu_master_data_unit_categories" parent="menu_master_data_section_units_of_measure" action="action_master_data_unit_categories" sequence="10"
+              groups="uom.group_uom"/>
+    <menuitem id="menu_master_data_units" parent="menu_master_data_section_units_of_measure" action="action_master_data_units" sequence="20"
+              groups="uom.group_uom"/>
+</odoo>

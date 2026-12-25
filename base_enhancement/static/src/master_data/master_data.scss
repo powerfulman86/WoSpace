@@ -1,0 +1,7 @@
+.o_master_data_readonly {
+    // Keep the counters (stat buttons): they only open related lists.
+    .o_statusbar_buttons,
+    .o_form_renderer button[name]:not(.oe_stat_button) {
+        display: none !important;
+    }
+}

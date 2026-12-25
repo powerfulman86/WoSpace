@@ -112,7 +112,7 @@ class ContractingOrder(models.Model):
     margin_expected = fields.Monetary(string="Expected Margin", compute='_compute_expected', default=0.00, store=True, help='Expected margin: Contract Total Amount minus Expected Cost.')
     margin_expected_percentage = fields.Float(string="Expected Margin %", compute='_compute_expected', default=0.00,
                                               store=True, help='Expected margin percentage: (Contract Total Amount minus Expected Cost) divided by Contract Total Amount, multiplied by 100.')
-    cost_expected = fields.Monetary(string="Expected Cost", compute='_compute_margins', default=0.00, store=True, help='Expected cost: Labour Estimated Cost plus Material Estimated Cost plus Subcontract Estimated Cost plus Overhead Estimated Cost.')
+    cost_expected = fields.Monetary(string="Expected Cost", compute='_compute_expected', default=0.00, store=True, help='Expected cost: Labour Estimated Cost plus Material Estimated Cost plus Subcontract Estimated Cost plus Overhead Estimated Cost.')
     margin_actual = fields.Monetary(string="Actual Margin", compute='_compute_margins', default=0.00, store=True, help='Actual margin: Current Income minus Current Expense when both values are available.')
     margin_actual_percentage = fields.Float(string="Actual Margin %", compute='_compute_margins', default=0.00,
                                             store=True, help='Actual margin percentage: Actual Margin divided by Contract Total Amount, multiplied by 100 when the margin is positive.')
@@ -235,10 +235,13 @@ class ContractingOrder(models.Model):
     critical_rate = fields.Float(string="Critical Rate", default=0.00, store=True,
                                  compute='_compute_critical_rate', help='Critical rate: Current Expense divided by Expected Cost, multiplied by 100.')
 
+    @api.depends('current_expense', 'cost_expected')
     def _compute_critical_rate(self):
         for rec in self:
             if rec.cost_expected > 0:
                 rec.critical_rate = ((rec.current_expense or 0.0) / (rec.cost_expected or 0.0)) * 100
+            else:
+                rec.critical_rate = 0.0
 
     @api.depends('variation_amount', 'contract_amount')
     def _compute_total_amount(self):
@@ -458,7 +461,10 @@ class ContractingOrder(models.Model):
         self.write({'down_payment_order': order.id})
         self.set_open()
 
-    @api.depends('contract_labour', 'contract_labour.remaining_hours')
+    @api.depends('contract_labour', 'contract_labour.planned_hours',
+                 'contract_labour.remaining_hours', 'contract_labour.quantity_billed',
+                 'contract_labour.price_unit', 'contract_labour.amount_to_invoice',
+                 'contract_labour.amount_invoiced')
     def _compute_labor_total(self):
         for rec in self:
             rec.planned_hours = sum([p.planned_hours for p in rec.contract_labour])
@@ -477,7 +483,8 @@ class ContractingOrder(models.Model):
             else:
                 rec.labour_progress = 0.0
 
-    @api.depends('contract_material', 'contract_material.price_unit', 'contract_material.amount_billed')
+    @api.depends('contract_material', 'contract_material.price_total', 'contract_material.amount_billed',
+                 'contract_material.amount_to_invoice', 'contract_material.amount_invoiced')
     def _compute_material_total(self):
         for rec in self:
             rec.material_estimate_cost = sum([p.price_total for p in rec.contract_material])
@@ -489,7 +496,8 @@ class ContractingOrder(models.Model):
             else:
                 rec.material_progress = 0.0
 
-    @api.depends('contract_subcontract', 'contract_subcontract.price_unit', 'contract_subcontract.amount_billed')
+    @api.depends('contract_subcontract', 'contract_subcontract.price_total', 'contract_subcontract.amount_billed',
+                 'contract_subcontract.amount_to_invoice', 'contract_subcontract.amount_invoiced')
     def _compute_subcontract_total(self):
         for rec in self:
             rec.subcontract_estimate_cost = sum([p.price_total for p in rec.contract_subcontract])
@@ -502,7 +510,8 @@ class ContractingOrder(models.Model):
             else:
                 rec.subcontract_progress = 0.0
 
-    @api.depends('contract_overhead', 'contract_overhead.price_unit', 'contract_overhead.amount_billed')
+    @api.depends('contract_overhead', 'contract_overhead.price_total', 'contract_overhead.amount_billed',
+                 'contract_overhead.amount_to_invoice', 'contract_overhead.amount_invoiced')
     def _compute_overhead_total(self):
         for rec in self:
             rec.overhead_estimate_cost = sum([p.price_total for p in rec.contract_overhead])
@@ -524,7 +533,8 @@ class ContractingOrder(models.Model):
             else:
                 rec.current_income_percentage = 0
 
-    @api.depends('labour_estimate_cost', 'material_estimate_cost', 'subcontract_estimate_cost')
+    @api.depends('labour_estimate_cost', 'material_estimate_cost', 'subcontract_estimate_cost',
+                 'overhead_estimate_cost', 'contract_total_amount')
     def _compute_expected(self):
         for rec in self:
             rec.cost_expected = rec.labour_estimate_cost + rec.material_estimate_cost + rec.subcontract_estimate_cost + rec.overhead_estimate_cost
@@ -549,8 +559,12 @@ class ContractingOrder(models.Model):
                 rec.margin_actual = 0
                 rec.margin_actual_percentage = 0
 
-    @api.depends('contract_overhead.amount_to_invoice', 'contract_subcontract.amount_to_invoice',
-                 'contract_labour.amount_to_invoice', 'contract_material.amount_to_invoice')
+    @api.depends('overhead_amount_to_invoice', 'subcontract_amount_to_invoice',
+                 'labour_amount_to_invoice', 'material_amount_to_invoice',
+                 'overhead_amount_invoiced', 'subcontract_amount_invoiced',
+                 'labour_amount_invoiced', 'material_amount_invoiced',
+                 'overhead_progress', 'subcontract_progress', 'labour_progress', 'material_progress',
+                 'cost_expected', 'contract_total_amount')
     def _compute_totals(self):
         for rec in self:
             rec.amount_to_invoice = rec.material_amount_to_invoice + rec.subcontract_amount_to_invoice \

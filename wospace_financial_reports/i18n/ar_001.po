@@ -1,0 +1,889 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* wospace_financial_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 20:13+0000\n"
+"PO-Revision-Date: 2026-12-24 20:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "%(start)s to %(end)s"
+msgstr "من %(start)s إلى %(end)s"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Account"
+msgstr "الحساب"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_aged_payable model:ir.ui.menu,name:wospace_financial_reports.menu_aged_payable
+msgid "Aged Payable"
+msgstr "أعمار الذمم الدائنة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_aged_receivable model:ir.ui.menu,name:wospace_financial_reports.menu_aged_receivable
+msgid "Aged Receivable"
+msgstr "أعمار الذمم المدينة"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Analytic Accounts"
+msgstr "الحسابات التحليلية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Analytic Items"
+msgstr "البنود التحليلية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "As of"
+msgstr "كما في"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "As of %s"
+msgstr "كما في %s"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Assets"
+msgstr "الأصول"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Assets do not equal liabilities plus equity. Check for entries using off-balance accounts."
+msgstr "الأصول لا تساوي الالتزامات وحقوق الملكية. تحقق من القيود التي تستخدم حسابات خارج الميزانية."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Average Days to Collect"
+msgstr "متوسط أيام التحصيل"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Average Days to Pay"
+msgstr "متوسط أيام السداد"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_balance_sheet model:ir.ui.menu,name:wospace_financial_reports.menu_balance_sheet
+msgid "Balance Sheet"
+msgstr "الميزانية العمومية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Bank and Cash"
+msgstr "البنك والنقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Base"
+msgstr "الوعاء"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Based on Due Date"
+msgstr "حسب تاريخ الاستحقاق"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Based on Invoice Date"
+msgstr "حسب تاريخ الفاتورة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Capital and Reserves"
+msgstr "رأس المال والاحتياطيات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash"
+msgstr "النقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_cash_flow model:ir.ui.menu,name:wospace_financial_reports.menu_cash_flow
+msgid "Cash Flow Statement"
+msgstr "قائمة التدفقات النقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Flow from Financing Activities"
+msgstr "التدفقات النقدية من الأنشطة التمويلية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Flow from Investing Activities"
+msgstr "التدفقات النقدية من الأنشطة الاستثمارية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Flow from Operating Activities"
+msgstr "التدفقات النقدية من الأنشطة التشغيلية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Received"
+msgstr "المقبوضات النقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Spent"
+msgstr "المدفوعات النقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash Surplus"
+msgstr "الفائض النقدي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash at Beginning of Period"
+msgstr "النقدية في بداية الفترة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Cash at End of Period"
+msgstr "النقدية في نهاية الفترة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Change"
+msgstr "التغير"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Closing Balance"
+msgstr "الرصيد الختامي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Closing Balance: %s"
+msgstr "الرصيد الختامي: %s"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Closing Bank Balance"
+msgstr "رصيد البنك الختامي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Costs and Expenses"
+msgstr "التكاليف والمصروفات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Credit"
+msgstr "دائن"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Credit Cards"
+msgstr "بطاقات الائتمان"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Currency"
+msgstr "العملة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Current Assets"
+msgstr "الأصول المتداولة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Current Liabilities"
+msgstr "الالتزامات المتداولة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Current Ratio"
+msgstr "نسبة التداول"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Current Year Earnings"
+msgstr "أرباح السنة الحالية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Days per column"
+msgstr "عدد الأيام لكل عمود"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Debit"
+msgstr "مدين"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Draft entries have no analytic items, so they are not part of this filtered view."
+msgstr "القيود في حالة المسودة ليس لها بنود تحليلية، لذلك لا تظهر في هذا العرض المُصفّى."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Equity"
+msgstr "حقوق الملكية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Excel"
+msgstr "Excel"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_executive_summary model:ir.ui.menu,name:wospace_financial_reports.menu_executive_summary
+msgid "Executive Summary"
+msgstr "الملخص التنفيذي"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Financial Position"
+msgstr "المركز المالي"
+
+#. module: wospace_financial_reports
+#: model:ir.actions.report,name:wospace_financial_reports.action_report_pdf
+msgid "Financial Report"
+msgstr "تقرير مالي"
+
+#. module: wospace_financial_reports
+#: model:ir.model,name:wospace_financial_reports.model_report_wospace_financial_reports_report_pdf
+msgid "Financial Report PDF"
+msgstr "تقرير مالي PDF"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Fold All"
+msgstr "طي الكل"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "From"
+msgstr "من"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_general_ledger model:ir.ui.menu,name:wospace_financial_reports.menu_general_ledger
+msgid "General Ledger"
+msgstr "دفتر الأستاذ العام"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Gross Margin"
+msgstr "هامش الربح الإجمالي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Gross Profit"
+msgstr "مجمل الربح"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Group by Account Group"
+msgstr "تجميع حسب مجموعة الحسابات"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Include Draft Entries"
+msgstr "تضمين القيود المسودة"
+
+#. module: wospace_financial_reports
+#: model:ir.model,name:wospace_financial_reports.model_wospace_financial_report
+msgid "Interactive Financial Report"
+msgstr "تقرير مالي تفاعلي"
+
+#. module: wospace_financial_reports
+#: model:ir.ui.menu,name:wospace_financial_reports.menu_root
+msgid "Interactive Reports"
+msgstr "التقارير التفاعلية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Journal Items"
+msgstr "عناصر اليومية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Journals"
+msgstr "دفاتر اليومية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Label"
+msgstr "البيان"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Last Fiscal Year"
+msgstr "السنة المالية الماضية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Last Month"
+msgstr "الشهر الماضي"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Last Quarter"
+msgstr "الربع الماضي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Less: Cost of Revenue"
+msgstr "يُطرح: تكلفة الإيرادات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Less: Depreciation"
+msgstr "يُطرح: الإهلاك"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Less: Operating Expenses"
+msgstr "يُطرح: المصروفات التشغيلية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Liabilities"
+msgstr "الالتزامات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Liabilities + Equity"
+msgstr "الالتزامات وحقوق الملكية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Load more..."
+msgstr "تحميل المزيد..."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Net Assets"
+msgstr "صافي الأصول"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Net Change in Cash"
+msgstr "صافي التغير في النقدية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Net Margin"
+msgstr "هامش صافي الربح"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Net Profit"
+msgstr "صافي الربح"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Net Tax Payable"
+msgstr "صافي الضريبة المستحقة"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "No Comparison"
+msgstr "بدون مقارنة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "No Partner"
+msgstr "بدون شريك"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Non-current Assets"
+msgstr "الأصول غير المتداولة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Non-current Liabilities"
+msgstr "الالتزامات غير المتداولة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Not Due"
+msgstr "غير مستحق بعد"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Not Yet Classified (Unreconciled)"
+msgstr "غير مصنّف بعد (غير مُسوّى)"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Not included because they use another currency: %s"
+msgstr "لم يتم تضمينها لأنها تستخدم عملة أخرى: %s"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Nothing to show for these filters."
+msgstr "لا توجد بيانات لعرضها وفق عوامل التصفية هذه."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Older"
+msgstr "أقدم"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Opening Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Operating Profit"
+msgstr "الربح التشغيلي"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Options"
+msgstr "الخيارات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Other Current Assets"
+msgstr "أصول متداولة أخرى"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Other Current Liabilities"
+msgstr "التزامات متداولة أخرى"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Other Operating Receipts and Payments"
+msgstr "مقبوضات ومدفوعات تشغيلية أخرى"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Other Taxes"
+msgstr "ضرائب أخرى"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "PDF"
+msgstr "PDF"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Paid to Vendors"
+msgstr "المدفوع للموردين"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_partner_ledger model:ir.ui.menu,name:wospace_financial_reports.menu_partner_ledger
+msgid "Partner Ledger"
+msgstr "دفتر أستاذ الشركاء"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Payable"
+msgstr "دائنة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Payables"
+msgstr "الذمم الدائنة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Performance"
+msgstr "الأداء"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Periods"
+msgstr "الفترات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Plus: Other Income"
+msgstr "يُضاف: إيرادات أخرى"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Prepayments"
+msgstr "المصروفات المدفوعة مقدمًا"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Previous Period"
+msgstr "الفترة السابقة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Previous Years Unallocated Earnings"
+msgstr "أرباح السنوات السابقة غير الموزعة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_profit_loss model:ir.ui.menu,name:wospace_financial_reports.menu_profit_loss
+msgid "Profit and Loss"
+msgstr "الأرباح والخسائر"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Profitability"
+msgstr "الربحية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Purchase Taxes"
+msgstr "ضرائب المشتريات"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Receivable"
+msgstr "مدينة"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Receivable and Payable"
+msgstr "مدينة ودائنة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Receivables"
+msgstr "الذمم المدينة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Received from Customers"
+msgstr "المحصّل من العملاء"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Return on Net Assets"
+msgstr "العائد على صافي الأصول"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Sales Taxes"
+msgstr "ضرائب المبيعات"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Same Period Last Year"
+msgstr "نفس الفترة من العام الماضي"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Search accounts or partners..."
+msgstr "ابحث عن الحسابات أو الشركاء..."
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Show Lines at Zero"
+msgstr "إظهار البنود الصفرية"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_tax_return model:ir.ui.menu,name:wospace_financial_reports.menu_tax_return
+msgid "Tax Return"
+msgstr "الإقرار الضريبي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_tax_summary model:ir.ui.menu,name:wospace_financial_reports.menu_tax_summary
+msgid "Tax Summary"
+msgstr "ملخص الضرائب"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "The accounting package of your country has no tax return. Use the Tax Summary instead."
+msgstr "لا تتضمن حزمة المحاسبة الخاصة ببلدك إقرارًا ضريبيًا. استخدم ملخص الضرائب بدلًا من ذلك."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "The cash movement does not explain the closing balance."
+msgstr "حركة النقدية لا تفسر الرصيد الختامي."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "The start date must be before the end date."
+msgstr "يجب أن يكون تاريخ البداية قبل تاريخ النهاية."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "These lines need manual input and are not calculated: %s"
+msgstr "تتطلب هذه البنود إدخالًا يدويًا ولا يتم حسابها: %s"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "This Fiscal Year"
+msgstr "السنة المالية الحالية"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "This Quarter"
+msgstr "هذا الربع"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "This export is too large. Choose a shorter period or unfold fewer lines."
+msgstr "حجم التصدير كبير جدًا. اختر فترة أقصر أو قلّل عدد البنود المفتوحة."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "This line has no details to load."
+msgstr "لا توجد تفاصيل لتحميلها لهذا البند."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "This line has no details to show."
+msgstr "لا توجد تفاصيل لعرضها لهذا البند."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "This report has no details to load."
+msgstr "لا توجد تفاصيل لتحميلها لهذا التقرير."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "This report includes draft entries."
+msgstr "يتضمن هذا التقرير قيودًا في حالة المسودة."
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "To"
+msgstr "إلى"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.js:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0 model:ir.actions.client,name:wospace_financial_reports.action_trial_balance model:ir.ui.menu,name:wospace_financial_reports.menu_trial_balance
+msgid "Trial Balance"
+msgstr "ميزان المراجعة"
+
+#. module: wospace_financial_reports
+#. odoo-javascript
+#: code:addons/wospace_financial_reports/static/src/financial_report.xml:0
+msgid "Unfold All"
+msgstr "فتح الكل"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Unknown report."
+msgstr "تقرير غير معروف."
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "Working Capital"
+msgstr "رأس المال العامل"
+
+#. module: wospace_financial_reports
+#. odoo-python
+#: code:addons/wospace_financial_reports/models/financial_report.py:0
+msgid "You are not allowed to see financial reports."
+msgstr "غير مسموح لك بعرض التقارير المالية."

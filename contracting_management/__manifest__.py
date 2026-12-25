@@ -11,10 +11,10 @@
 
     'author': "CubicIt",
     'category': 'Projects',
-    'version': '18.0.1.0.12',
+    'version': '18.0.1.0.14',
     'license': 'AGPL-3',
     # any module necessary for this one to work correctly
-    'depends': ['base',
+    'depends': ['web', 'base',
                 'portal',
                 'sale',
                 'purchase',
@@ -23,7 +23,8 @@
                 'account',
                 'hr_timesheet',
                 'purchase_enhancement',
-                'sale_enhancement',],
+                'sale_enhancement',
+                'base_enhancement',],
 
     # always loaded
     'data': [
@@ -47,6 +48,7 @@
         'views/contracting_clearance_view.xml',
         'report/contracting_order_report.xml',
         'report/subcontracting_report.xml',
+        'views/master_data_menus.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
@@ -56,4 +58,11 @@
     'installable': True,
     'application': True,
     'auto_install': False,
+    'assets': {
+        'web.assets_backend': [
+            'contracting_management/static/src/js/list_line_number.js',
+            ('after', 'web/static/src/views/list/list_renderer.xml',
+             'contracting_management/static/src/xml/list_line_number.xml'),
+        ],
+    },
 }

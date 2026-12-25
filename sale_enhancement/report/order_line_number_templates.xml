@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_saleorder_document_line_number" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_order_line_number" class="text-start text-nowrap">#</th>
+        </xpath>
+        <xpath expr="//td[@name='td_name']" position="before">
+            <td name="td_order_line_number" class="text-start">
+                <span t-if="line.order_line_number" t-field="line.order_line_number"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@name='td_section_line']" position="before">
+            <td t-if="line.order_line_number" name="td_order_line_number" class="text-start">
+                <span t-field="line.order_line_number"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@name='td_section_line']" position="attributes">
+            <attribute name="colspan"/>
+            <attribute name="t-att-colspan">98 if line.order_line_number else 99</attribute>
+        </xpath>
+    </template>
+
+</odoo>

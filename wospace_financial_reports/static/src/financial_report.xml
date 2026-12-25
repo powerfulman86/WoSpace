@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="wospace_financial_reports.FinancialReport">
+        <div class="o_action o_wfr">
+            <Layout display="{ controlPanel: {} }">
+                <t t-set-slot="control-panel-create-button">
+                    <button class="btn btn-primary" t-on-click="() => this.export('pdf')">PDF</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.export('xlsx')">Excel</button>
+                </t>
+                <t t-set-slot="layout-actions">
+                    <div class="d-flex flex-wrap gap-1 align-items-center justify-content-center">
+                        <t t-set="features" t-value="state.report.features"/>
+                        <Dropdown>
+                            <button class="btn btn-secondary o_wfr_date">
+                                <i class="fa fa-calendar me-1"/><t t-esc="dateLabel"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-foreach="presets" t-as="preset" t-key="preset[0]"
+                                    class="{ active: state.options.preset === preset[0] }"
+                                    onSelected="() => this.load({ preset: preset[0] })">
+                                    <t t-esc="preset[1]"/>
+                                </DropdownItem>
+                                <div class="dropdown-divider"/>
+                                <div class="px-3 py-1 d-flex flex-column gap-1">
+                                    <label t-if="!features.as_of" class="d-flex align-items-center gap-2">
+                                        <span class="o_wfr_date_label">From</span>
+                                        <DateTimeInput type="'date'" value="date('date_from')"
+                                            onApply="(value) => this.setDate('date_from', value)"/>
+                                    </label>
+                                    <label class="d-flex align-items-center gap-2">
+                                        <span class="o_wfr_date_label" t-if="features.as_of">As of</span>
+                                        <span class="o_wfr_date_label" t-else="">To</span>
+                                        <DateTimeInput type="'date'" value="date('date_to')"
+                                            onApply="(value) => this.setDate('date_to', value)"/>
+                                    </label>
+                                </div>
+                            </t>
+                        </Dropdown>
+                        <Dropdown t-if="features.compare">
+                            <button class="btn btn-secondary">
+                                <i class="fa fa-bar-chart me-1"/><t t-esc="compareLabel"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-foreach="comparisons" t-as="choice" t-key="choice[0]"
+                                    class="{ active: state.options.compare === choice[0] }"
+                                    onSelected="() => this.load({ compare: choice[0] })">
+                                    <t t-esc="choice[1]"/>
+                                </DropdownItem>
+                                <label class="px-3 py-1 d-flex align-items-center gap-2" t-if="state.options.compare !== 'none'">
+                                    Periods
+                                    <input type="number" class="form-control form-control-sm" min="1" max="12"
+                                        t-att-value="state.options.compare_count"
+                                        t-on-change="(ev) => this.setNumber('compare_count', ev)"/>
+                                </label>
+                            </t>
+                        </Dropdown>
+                        <Dropdown t-if="state.report.variants.length > 1">
+                            <button class="btn btn-secondary">
+                                <i class="fa fa-book me-1"/>
+                                <t t-esc="state.report.variants.find((v) => v.id === state.options.variant_id)?.name"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-foreach="state.report.variants" t-as="variant" t-key="variant.id"
+                                    class="{ active: state.options.variant_id === variant.id }"
+                                    onSelected="() => this.load({ variant_id: variant.id })">
+                                    <t t-esc="variant.name"/>
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <Dropdown t-if="features.account_kind">
+                            <button class="btn btn-secondary"><t t-esc="label(accountKinds, state.options.account_kind)"/></button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-foreach="accountKinds" t-as="choice" t-key="choice[0]"
+                                    class="{ active: state.options.account_kind === choice[0] }"
+                                    onSelected="() => this.load({ account_kind: choice[0] })">
+                                    <t t-esc="choice[1]"/>
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <Dropdown t-if="features.aging">
+                            <button class="btn btn-secondary"><t t-esc="label(agingBases, state.options.aging_basis)"/></button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-foreach="agingBases" t-as="choice" t-key="choice[0]"
+                                    class="{ active: state.options.aging_basis === choice[0] }"
+                                    onSelected="() => this.load({ aging_basis: choice[0] })">
+                                    <t t-esc="choice[1]"/>
+                                </DropdownItem>
+                                <label class="px-3 py-1 d-flex align-items-center gap-2">
+                                    Days per column
+                                    <input type="number" class="form-control form-control-sm" min="1" max="365"
+                                        t-att-value="state.options.aging_days"
+                                        t-on-change="(ev) => this.setNumber('aging_days', ev)"/>
+                                </label>
+                            </t>
+                        </Dropdown>
+                        <Dropdown menuClass="'o_wfr_filters'">
+                            <button class="btn btn-secondary">
+                                <i class="fa fa-filter me-1"/>Filters
+                                <span t-if="activeFilterCount" class="badge text-bg-primary ms-1" t-esc="activeFilterCount"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <div class="px-3 py-2 d-flex flex-column gap-2">
+                                    <div>
+                                        <div class="fw-bold">Journals</div>
+                                        <MultiRecordSelector resModel="'account.journal'" resIds="state.options.journal_ids"
+                                            update="(ids) => this.load({ journal_ids: ids })"/>
+                                    </div>
+                                    <div t-if="features.partners">
+                                        <div class="fw-bold">Partners</div>
+                                        <MultiRecordSelector resModel="'res.partner'" resIds="state.options.partner_ids"
+                                            update="(ids) => this.load({ partner_ids: ids })"/>
+                                    </div>
+                                    <div t-if="features.analytic">
+                                        <div class="fw-bold">Analytic Accounts</div>
+                                        <MultiRecordSelector resModel="'account.analytic.account'" resIds="state.options.analytic_ids"
+                                            update="(ids) => this.load({ analytic_ids: ids })"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </Dropdown>
+                        <Dropdown>
+                            <button class="btn btn-secondary"><i class="fa fa-sliders me-1"/>Options</button>
+                            <t t-set-slot="content">
+                                <DropdownItem class="{ selected: state.options.draft }" closingMode="'none'"
+                                    onSelected="() => this.load({ draft: !state.options.draft })">Include Draft Entries</DropdownItem>
+                                <DropdownItem class="{ selected: state.options.show_zero }" closingMode="'none'"
+                                    onSelected="() => this.load({ show_zero: !state.options.show_zero })">Show Lines at Zero</DropdownItem>
+                                <DropdownItem t-if="features.hierarchy" class="{ selected: state.options.hierarchy }" closingMode="'none'"
+                                    onSelected="() => this.load({ hierarchy: !state.options.hierarchy })">Group by Account Group</DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <button t-if="foldableLines.length" class="btn btn-secondary" t-on-click="toggleAll">
+                            <t t-if="allUnfolded">Fold All</t><t t-else="">Unfold All</t>
+                        </button>
+                    </div>
+                </t>
+                <div class="o_wfr_page container-xxl my-3" t-att-class="{ 'opacity-50 pe-none': state.loading }">
+                    <div class="d-flex justify-content-between align-items-end mb-3 gap-3 flex-wrap">
+                        <div>
+                            <h2 class="mb-0" t-esc="state.report.title"/>
+                            <div class="text-muted"><t t-esc="state.report.company"/>, <t t-esc="state.report.subtitle"/></div>
+                        </div>
+                        <input type="search" class="form-control o_wfr_search" placeholder="Search accounts or partners..."
+                            t-model="state.search"/>
+                    </div>
+                    <div t-foreach="state.report.warnings" t-as="warning" t-key="warning_index"
+                        class="alert alert-warning py-2" role="alert" t-esc="warning"/>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr t-if="state.report.column_groups.length">
+                                    <th/>
+                                    <th t-foreach="state.report.column_groups" t-as="group" t-key="group_index"
+                                        t-att-colspan="group.span" class="text-center o_wfr_group" t-esc="group.label"/>
+                                </tr>
+                                <tr>
+                                    <th/>
+                                    <th t-foreach="state.report.columns" t-as="column" t-key="column_index"
+                                        t-att-class="{ 'text-end': isNumeric(column.type) }" t-esc="column.label"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="visibleLines" t-as="line" t-key="line.id">
+                                    <tr t-if="line.more">
+                                        <td t-att-colspan="state.report.columns.length + 1" class="ps-5">
+                                            <button class="btn btn-link p-0" t-on-click="() => this.loadChildren(line.more)">Load more...</button>
+                                        </td>
+                                    </tr>
+                                    <tr t-else="" t-attf-class="o_wfr_{{line.kind}} o_wfr_level_{{Math.min(line.level, 6)}}" t-att-data-line="line.id">
+                                        <td class="o_wfr_name">
+                                            <button t-if="line.has_children" class="btn btn-link p-0 o_wfr_toggle"
+                                                t-att-aria-expanded="state.unfolded[line.id] ? 'true' : 'false'"
+                                                t-on-click="() => this.toggle(line)">
+                                                <i class="fa fa-fw" t-att-class="state.unfolded[line.id] ? 'fa-caret-down' : 'fa-caret-right o_wfr_caret'"/>
+                                                <span t-esc="line.name"/>
+                                            </button>
+                                            <button t-elif="line.can_open" class="btn btn-link p-0 o_wfr_toggle o_wfr_leaf"
+                                                t-on-click="() => this.open(line, 0)" t-esc="line.name"/>
+                                            <span t-else="" class="o_wfr_leaf" t-esc="line.name"/>
+                                        </td>
+                                        <td t-foreach="line.cells" t-as="cell" t-key="cell_index" t-att-class="cellClass(cell, line)">
+                                            <button t-if="line.can_open and isNumeric(cell.type) and cell.value !== null"
+                                                class="btn btn-link p-0 o_wfr_value" dir="ltr"
+                                                t-on-click="() => this.open(line, cell_index)" t-esc="format(cell)"/>
+                                            <span t-elif="isNumeric(cell.type)" dir="ltr" t-esc="format(cell)"/>
+                                            <t t-else="" t-esc="format(cell)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr t-if="!visibleLines.length">
+                                    <td t-att-colspan="state.report.columns.length + 1" class="text-center text-muted py-5">
+                                        Nothing to show for these filters.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>

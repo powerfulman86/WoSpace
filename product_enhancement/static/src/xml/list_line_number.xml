@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ListRenderer" t-inherit-mode="extension">
+        <xpath expr="//thead//t[@t-foreach='columns']/th[@t-else]" position="before">
+            <th t-elif="column.type === 'product_enhancement_line_number'" class="text-center"
+                scope="col" tabindex="-1" t-on-keydown="(ev) => this.onCellKeydown(ev)">#</th>
+        </xpath>
+    </t>
+    <t t-inherit="web.ListRenderer.RecordRow" t-inherit-mode="extension">
+        <xpath expr="//t[@t-foreach='getColumns(record)']/t[@t-if=&quot;column.type === 'widget'&quot;]" position="after">
+            <td t-if="column.type === 'product_enhancement_line_number'"
+                class="text-center text-nowrap text-muted" tabindex="-1"
+                t-on-keydown="(ev) => this.onCellKeydown(ev, group, record)"
+                t-esc="(props.list.offset || 0) + props.list.records.indexOf(record) + 1"/>
+        </xpath>
+    </t>
+</templates>

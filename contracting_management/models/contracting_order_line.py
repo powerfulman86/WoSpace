@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
-from odoo.fields import Domain
 
 
 class ContractingOrderLine(models.Model):
@@ -202,15 +201,11 @@ class ContractingOrderLine(models.Model):
         analytic_ids = set(purchase_based.mapped('account_analytic_id').ids)
         product_ids = purchase_based.mapped('product_id').ids
         if analytic_ids and product_ids:
-            analytic_domain = Domain.OR([
-                Domain('analytic_distribution', 'ilike', f'"{analytic_id}"')
-                for analytic_id in analytic_ids
-            ])
-            purchase_domain = Domain.AND([
-                Domain('state', 'in', ('purchase', 'done')),
-                Domain('product_id', 'in', product_ids),
-                analytic_domain,
-            ])
+            purchase_domain = [
+                ('state', 'in', ('purchase', 'done')),
+                ('product_id', 'in', product_ids),
+                ('analytic_distribution', 'in', list(analytic_ids)),
+            ]
             purchase_lines = self.env['purchase.order.line'].search(purchase_domain)
             for purchase_line in purchase_lines:
                 distribution = purchase_line.analytic_distribution or {}

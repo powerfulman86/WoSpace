@@ -16,9 +16,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: om_account_followup
-#: model:followup.line,description:om_account_followup.demo_followup_line3
-#: model:followup.line,description:om_account_followup.demo_followup_line4
-#: model:followup.line,description:om_account_followup.demo_followup_line5
+#: model:followup.line,description:om_account_followup.demo_followup_line3 model:followup.line,description:om_account_followup.demo_followup_line4 model:followup.line,description:om_account_followup.demo_followup_line5
 msgid ""
 "\n"
 "                Dear %(partner_name)s,\n"
@@ -38,6 +36,22 @@ msgid ""
 "                Best Regards,\n"
 "            "
 msgstr ""
+"\n"
+"                السادة/ %(partner_name)s،\n"
+"\n"
+"                على الرغم من إرسال عدة تذكيرات، لم تتم تسوية حسابكم حتى الآن.\n"
+"\n"
+"                ما لم يتم سداد المبلغ بالكامل خلال 8 أيام، فسيتم اتخاذ الإجراءات\n"
+"                القانونية لتحصيل الدين دون إشعار آخر.\n"
+"\n"
+"                نأمل ألا تكون هناك حاجة إلى هذا الإجراء، وتجدون أدناه تفاصيل\n"
+"                المدفوعات المستحقة.\n"
+"\n"
+"                في حال وجود أي استفسار بهذا الشأن، لا تترددوا في التواصل مع\n"
+"                قسم الحسابات لدينا.\n"
+"\n"
+"                وتفضلوا بقبول فائق الاحترام،\n"
+"            "
 
 #. module: om_account_followup
 #: model:followup.line,description:om_account_followup.demo_followup_line1
@@ -56,6 +70,17 @@ msgid ""
 "                Best Regards,\n"
 "            "
 msgstr ""
+"\n"
+"                السادة/ %(partner_name)s،\n"
+"\n"
+"                ما لم يكن هناك خطأ من جانبنا، يبدو أن المبلغ التالي لم يُسدد بعد.\n"
+"                نرجو اتخاذ اللازم لسداد هذا المبلغ خلال 8 أيام.\n"
+"\n"
+"                إذا كنتم قد سددتم المبلغ بعد إرسال هذه الرسالة، فنرجو تجاهلها.\n"
+"                ولا تترددوا في التواصل مع قسم الحسابات لدينا.\n"
+"\n"
+"                وتفضلوا بقبول فائق الاحترام،\n"
+"            "
 
 #. module: om_account_followup
 #: model:followup.line,description:om_account_followup.demo_followup_line2
@@ -82,6 +107,24 @@ msgid ""
 "                Best Regards,\n"
 "            "
 msgstr ""
+"\n"
+"                السادة/ %(partner_name)s،\n"
+"\n"
+"                يؤسفنا أن حسابكم أصبح متأخرًا بشكل كبير على الرغم من إرسال\n"
+"                تذكير سابق.\n"
+"\n"
+"                من الضروري السداد فورًا، وإلا فسنضطر إلى النظر في إيقاف حسابكم،\n"
+"                مما يعني أننا لن نتمكن من الاستمرار في تزويد شركتكم\n"
+"                بـ (السلع/الخدمات).\n"
+"                نرجو اتخاذ اللازم لسداد هذا المبلغ خلال 8 أيام.\n"
+"\n"
+"                إذا كانت هناك مشكلة في سداد الفاتورة لسنا على علم بها، فلا\n"
+"                تترددوا في التواصل مع قسم الحسابات لدينا حتى نتمكن من حلها سريعًا.\n"
+"\n"
+"                تجدون أدناه تفاصيل المدفوعات المستحقة.\n"
+"\n"
+"                وتفضلوا بقبول فائق الاحترام،\n"
+"            "
 
 #. module: om_account_followup
 #: model:mail.template,body_html:om_account_followup.email_template_om_account_followup_level0
@@ -89,7 +132,7 @@ msgid ""
 "\n"
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
 "\n"
-"    <p>Dear <t t-out="object.name"/>,</p>\n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
 "    <p>\n"
 "    Exception made if there was a mistake of ours, it seems that the following amount stays unpaid. Please, take\n"
 "appropriate measures in order to carry out this payment in the next 8 days.\n"
@@ -102,13 +145,13 @@ msgid ""
 "Best Regards,\n"
 "<br/>\n"
 "   <br/>\n"
-"<t t-out="user.name" />\n"
+"<t t-out=\"user.name\" />\n"
 "\n"
 "<br/>\n"
 "<br/>\n"
 "\n"
 "\n"
-"<t t-out="object.get_followup_table_html()" />\n"
+"<t t-out=\"object.get_followup_table_html()\" />\n"
 "\n"
 "    <br/>\n"
 "\n"
@@ -122,7 +165,7 @@ msgid ""
 "\n"
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
 "    \n"
-"    <p>Dear <t t-out="object.name"/>,</p>\n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
 "    <p>\n"
 "    Despite several reminders, your account is still not settled.\n"
 "Unless full payment is made in next 8 days, legal action for the recovery of the debt will be taken without\n"
@@ -134,12 +177,12 @@ msgid ""
 "Best Regards,\n"
 "<br/>\n"
 "<br/>\n"
-"<t t-out="user.name" />\n"
+"<t t-out=\"user.name\" />\n"
 "<br/>\n"
 "<br/>\n"
 "\n"
 "\n"
-"<t t-out="object.get_followup_table_html()" />\n"
+"<t t-out=\"object.get_followup_table_html()\" />\n"
 "\n"
 "    <br/>\n"
 "\n"
@@ -153,7 +196,7 @@ msgid ""
 "\n"
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
 "    \n"
-"    <p>Dear <t t-out="object.name"/>,</p>\n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
 "    <p>\n"
 "    Exception made if there was a mistake of ours, it seems that the following amount stays unpaid. Please, take\n"
 "appropriate measures in order to carry out this payment in the next 8 days.\n"
@@ -164,11 +207,11 @@ msgid ""
 "Best Regards,\n"
 "<br/>\n"
 "<br/>\n"
-"<t t-out="user.name" />\n"
+"<t t-out=\"user.name\" />\n"
 "<br/>\n"
 "<br/>\n"
 "\n"
-"<t t-out="object.get_followup_table_html()" />\n"
+"<t t-out=\"object.get_followup_table_html()\" />\n"
 "\n"
 "<br/>\n"
 "</div>\n"
@@ -181,7 +224,7 @@ msgid ""
 "\n"
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
 "    \n"
-"    <p>Dear <t t-out="object.name"/>,</p>\n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
 "   <p>\n"
 "    We are disappointed to see that despite sending a reminder, that your account is now seriously overdue.\n"
 "It is essential that immediate payment is made, otherwise we will have to consider placing a stop on your account\n"
@@ -196,12 +239,12 @@ msgid ""
 "    \n"
 "<br/>\n"
 "<br/>\n"
-"<t t-out="user.name" />\n"
+"<t t-out=\"user.name\" />\n"
 "    \n"
 "<br/>\n"
 "<br/>\n"
 "\n"
-"<t t-out="object.get_followup_table_html()" />\n"
+"<t t-out=\"object.get_followup_table_html()\" />\n"
 "\n"
 "    <br/>\n"
 "\n"
@@ -210,34 +253,39 @@ msgid ""
 msgstr ""
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid " email(s) sent"
-msgstr ""
+msgstr " رسالة بريد إلكتروني تم إرسالها"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid " email(s) should have been sent, but "
-msgstr ""
+msgstr " رسالة بريد إلكتروني كان يجب إرسالها، ولكن "
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid " had unknown email address(es)"
-msgstr ""
+msgstr " لها عناوين بريد إلكتروني غير معروفة"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid " letter(s) in report"
-msgstr ""
+msgstr " خطاب في التقرير"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid " manual action(s) assigned:"
-msgstr ""
+msgstr " إجراء يدوي تم تعيينه:"
 
 #. module: om_account_followup
 #: code:addons/om_account_followup/wizard/followup_print.py:0
@@ -246,43 +294,41 @@ msgid " will be sent"
 msgstr ""
 
 #. module: om_account_followup
-#: model:mail.template,subject:om_account_followup.email_template_om_account_followup_default
-#: model:mail.template,subject:om_account_followup.email_template_om_account_followup_level0
-#: model:mail.template,subject:om_account_followup.email_template_om_account_followup_level1
-#: model:mail.template,subject:om_account_followup.email_template_om_account_followup_level2
+#: model:mail.template,subject:om_account_followup.email_template_om_account_followup_default model:mail.template,subject:om_account_followup.email_template_om_account_followup_level0 model:mail.template,subject:om_account_followup.email_template_om_account_followup_level1 model:mail.template,subject:om_account_followup.email_template_om_account_followup_level2
 msgid "{{ user.company_id.name }} Payment Reminder"
-msgstr ""
+msgstr "تذكير بالدفع من {{ user.company_id.name }}"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid "%s partners have no credits and as such the action is cleared"
-msgstr ""
+msgstr "%s من الشركاء ليس لديهم أرصدة مستحقة، ولذلك تم إلغاء الإجراء"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid ", the latest payment follow-up was:"
-msgstr ""
+msgstr "، كانت آخر متابعة للدفع:"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid ": Current Date"
-msgstr ""
+msgstr ": التاريخ الحالي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid ": Partner Name"
-msgstr ""
+msgstr ": اسم الشريك"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid ": User Name"
-msgstr ""
+msgstr ": اسم المستخدم"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid ": User's Company Name"
-msgstr ""
+msgstr ": اسم شركة المستخدم"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
@@ -290,88 +336,89 @@ msgid ""
 "<br/>\n"
 "                                Customer ref:"
 msgstr ""
+"<br/>\n"
+"                                مرجع العميل:"
 
 #. module: om_account_followup
 #: model:mail.template,name:om_account_followup.email_template_om_account_followup_level1
 msgid "A bit urging second payment follow-up reminder email"
-msgstr ""
+msgstr "رسالة التذكير الثانية لمتابعة الدفع (أكثر إلحاحًا)"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_followup
 msgid "Account Follow-up"
-msgstr ""
+msgstr "متابعة الحسابات"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Account Move line"
-msgstr ""
+msgstr "بند القيد المحاسبي"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__manual_action_note
 msgid "Action To Do"
-msgstr ""
+msgstr "الإجراء المطلوب"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Action to be taken e.g. Give a phonecall, Check if it's paid, ..."
-msgstr ""
+msgstr "الإجراء المطلوب اتخاذه، مثل: إجراء مكالمة هاتفية، التحقق من السداد، ..."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid "After"
-msgstr ""
+msgstr "بعد"
 
 #. module: om_account_followup
-#: code:addons/om_account_followup/models/partner.py:0
-#: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
+#. odoo-python
+#: code:addons/om_account_followup/models/partner.py:0 model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 #, python-format
 msgid "Amount"
-msgstr ""
+msgstr "المبلغ"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_amount_due
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_amount_due
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_amount_due model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_amount_due
 msgid "Amount Due"
-msgstr ""
+msgstr "المبلغ المستحق"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_amount_overdue
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_amount_overdue
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_amount_overdue model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_amount_overdue
 msgid "Amount Overdue"
-msgstr ""
+msgstr "المبلغ المتأخر"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Amount due"
-msgstr ""
+msgstr "المبلغ المستحق"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid "Anybody"
-msgstr ""
+msgstr "أي شخص"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__manual_action_responsible_id
 msgid "Assign a Responsible"
-msgstr "عيّن مسؤولا\n"
+msgstr "عيّن مسؤولا"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__balance
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__balance
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__balance model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__balance
 msgid "Balance"
 msgstr "الرصيد"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.om_account_followup_stat_by_partner_search
 msgid "Balance > 0"
-msgstr "التوازن> 0\n"
+msgstr "التوازن> 0"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_account_move_line__result
 msgid "Balance Amount"
-msgstr "مقدار وسطي\n"
+msgstr "مقدار وسطي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
@@ -380,7 +427,7 @@ msgid ""
 "                            customer. You can check \"No Follow-up\" in\n"
 "                            order to exclude it from the next follow-up\n"
 "                            actions."
-msgstr ""
+msgstr "فيما يلي سجل معاملات هذا العميل. يمكنك تحديد \"بدون متابعة\" لاستبعاد المعاملة من إجراءات المتابعة التالية."
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__blocked
@@ -390,35 +437,30 @@ msgstr ""
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_print
 msgid "Cancel"
-msgstr ""
+msgstr "إلغاء"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_print__test_print
-msgid ""
-"Check if you want to print follow-ups without changing follow-up level."
-msgstr ""
+msgid "Check if you want to print follow-ups without changing follow-up level."
+msgstr "حدد هذا الخيار إذا كنت تريد طباعة المتابعات دون تغيير مستوى المتابعة."
 
 #. module: om_account_followup
 #: model_terms:ir.actions.act_window,help:om_account_followup.action_om_account_followup_definition_form
 msgid "Click to define follow-up levels and their related actions."
-msgstr "انقر لتحديد مستويات المتابعة والإجراءات ذات الصلة.\n"
+msgstr "انقر لتحديد مستويات المتابعة والإجراءات ذات الصلة."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Click to mark the action as done."
-msgstr ""
+msgstr "انقر لتحديد الإجراء كمنتهٍ."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_sending_results
 msgid "Close"
-msgstr ""
+msgstr "إغلاق"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__company_id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__company_id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__company_id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__company_id
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__company_id model:ir.model.fields,field_description:om_account_followup.field_followup_print__company_id model:ir.model.fields,field_description:om_account_followup.field_followup_stat__company_id model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__company_id model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Company"
 msgstr "الشركة"
 
@@ -433,41 +475,34 @@ msgid "Contact"
 msgstr "جهة الاتصال"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__create_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__create_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__create_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__create_uid
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__create_uid model:ir.model.fields,field_description:om_account_followup.field_followup_line__create_uid model:ir.model.fields,field_description:om_account_followup.field_followup_print__create_uid model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "أنشئ بواسطة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__create_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__create_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__create_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__create_date
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__create_date model:ir.model.fields,field_description:om_account_followup.field_followup_line__create_date model:ir.model.fields,field_description:om_account_followup.field_followup_print__create_date model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__create_date
 msgid "Created on"
-msgstr ""
+msgstr "أنشئ في"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__credit
 msgid "Credit"
-msgstr ""
+msgstr "الدائن"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_tree
 msgid "Customer Followup"
-msgstr ""
+msgstr "متابعة العملاء"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_note
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_note
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_note model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_note
 msgid "Customer Payment Promise"
-msgstr ""
+msgstr "وعد العميل بالسداد"
 
 #. module: om_account_followup
 #: model:ir.model.constraint,message:om_account_followup.constraint_followup_line_days_uniq
 msgid "Days of the follow-up levels must be different"
-msgstr "يجب أن تكون أيام مستويات المتابعة مختلفة\n"
+msgstr "يجب أن تكون أيام مستويات المتابعة مختلفة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__debit
@@ -477,39 +512,29 @@ msgstr "المدين"
 #. module: om_account_followup
 #: model:mail.template,name:om_account_followup.email_template_om_account_followup_default
 msgid "Default payment follow-up reminder e-mail"
-msgstr "البريد الإلكتروني للتذكير بمتابعة الدفع الافتراضي\n"
+msgstr "البريد الإلكتروني للتذكير بمتابعة الدفع الافتراضي"
 
 #. module: om_account_followup
-#: code:addons/om_account_followup/models/partner.py:0
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__description
-#: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
+#. odoo-python
+#: code:addons/om_account_followup/models/partner.py:0 model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__description model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 #, python-format
 msgid "Description"
-msgstr ""
+msgstr "الوصف"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__display_name
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__display_name
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__display_name
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__display_name
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__display_name
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__display_name
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__display_name model:ir.model.fields,field_description:om_account_followup.field_followup_line__display_name model:ir.model.fields,field_description:om_account_followup.field_followup_print__display_name model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__display_name model:ir.model.fields,field_description:om_account_followup.field_followup_stat__display_name model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "اسم العرض"
 
 #. module: om_account_followup
 #: model:ir.ui.menu,name:om_account_followup.om_account_followup_s
 msgid "Do Manual Follow-Ups"
-msgstr "قم بالمتابعة اليدوية\n"
+msgstr "قم بالمتابعة اليدوية"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_print__partner_lang
-msgid ""
-"Do not change message text, if you want to send email in partner language, "
-"or configure from company"
-msgstr ""
-"لا تغير نص الرسالة ، إذا كنت تريد إرسال بريد إلكتروني بلغة الشريك ، أو "
-"تكوينه من الشركة\n"
+msgid "Do not change message text, if you want to send email in partner language, or configure from company"
+msgstr "لا تغير نص الرسالة ، إذا كنت تريد إرسال بريد إلكتروني بلغة الشريك ، أو تكوينه من الشركة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
@@ -518,139 +543,133 @@ msgid ""
 "                                <br/>\n"
 "                                Date:"
 msgstr ""
+"المستند: كشف حساب العميل\n"
+"                                <br/>\n"
+"                                التاريخ:"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_sending_results
 msgid "Download Letters"
-msgstr ""
+msgstr "تنزيل الخطابات"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 msgid "Due"
-msgstr ""
+msgstr "المستحق"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Due Date"
-msgstr ""
+msgstr "تاريخ الاستحقاق"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__delay
 msgid "Due Days"
-msgstr ""
+msgstr "أيام الاستحقاق"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__email_body
 msgid "Email Body"
-msgstr ""
+msgstr "نص البريد الإلكتروني"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__email_subject
 msgid "Email Subject"
-msgstr ""
+msgstr "موضوع البريد الإلكتروني"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__email_template_id
 msgid "Email Template"
-msgstr ""
+msgstr "قالب البريد الإلكتروني"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Email not sent because of email address of partner not filled in"
-msgstr ""
+msgstr "لم يتم إرسال البريد الإلكتروني لأن عنوان البريد الإلكتروني للشريك غير مُدخل"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__date_move
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__date_move
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__date_move model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__date_move
 msgid "First move"
-msgstr ""
+msgstr "أول حركة"
 
 #. module: om_account_followup
 #: model:mail.template,name:om_account_followup.email_template_om_account_followup_level0
 msgid "First polite payment follow-up reminder email"
-msgstr "أول بريد إلكتروني مهذب لمتابعة الدفع\n"
+msgstr "أول بريد إلكتروني مهذب لمتابعة الدفع"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__followup_id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__followup_id
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__followup_id model:ir.model.fields,field_description:om_account_followup.field_followup_stat__followup_id
 msgid "Follow Ups"
-msgstr "المتابعات\n"
+msgstr "المتابعات"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__followup_id
 msgid "Follow-Up"
-msgstr "متابعة\n"
+msgstr "متابعة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__name
 msgid "Follow-Up Action"
-msgstr "اتبع الحركة\n"
+msgstr "اتبع الحركة"
 
 #. module: om_account_followup
 #: model:ir.ui.menu,name:om_account_followup.menu_finance_followup
 msgid "Follow-Ups"
-msgstr "المتابعات\n"
+msgstr "المتابعات"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__followup_line
-#: model:ir.ui.menu,name:om_account_followup.om_account_followup_main_menu
-#: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_form
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_tree
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__followup_line model:ir.ui.menu,name:om_account_followup.om_account_followup_main_menu model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_form model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_tree
 msgid "Follow-up"
-msgstr "متابعة\n"
+msgstr "متابعة"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_line
 msgid "Follow-up Criteria"
-msgstr "معايير المتابعة\n"
+msgstr "معايير المتابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_account_move_line__followup_line_id
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
+#: model:ir.model.fields,field_description:om_account_followup.field_account_move_line__followup_line_id model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Follow-up Level"
-msgstr "مستوى المتابعة\n"
+msgstr "مستوى المتابعة"
 
 #. module: om_account_followup
-#: model:ir.actions.act_window,name:om_account_followup.action_om_account_followup_definition_form
-#: model:ir.ui.menu,name:om_account_followup.om_account_followup_menu
+#: model:ir.actions.act_window,name:om_account_followup.action_om_account_followup_definition_form model:ir.ui.menu,name:om_account_followup.om_account_followup_menu
 msgid "Follow-up Levels"
-msgstr "مستويات المتابعة\n"
+msgstr "مستويات المتابعة"
 
 #. module: om_account_followup
 #: model:ir.actions.report,name:om_account_followup.action_report_followup
 msgid "Follow-up Report"
-msgstr "تقرير المتابعة\n"
+msgstr "تقرير المتابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_responsible_id
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_responsible_id
-#: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_responsible_id model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_responsible_id model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "Follow-up Responsible"
-msgstr "مسؤول المتابعة\n"
+msgstr "مسؤول المتابعة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__date
 msgid "Follow-up Sending Date"
-msgstr "متابعة تاريخ الإرسال\n"
+msgstr "متابعة تاريخ الإرسال"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_stat
 msgid "Follow-up Statistics"
-msgstr "متابعة الإحصائيات\n"
+msgstr "متابعة الإحصائيات"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_stat_by_partner
 msgid "Follow-up Statistics by Partner"
-msgstr "متابعة الإحصائيات من قبل الشريك\n"
+msgstr "متابعة الإحصائيات من قبل الشريك"
 
 #. module: om_account_followup
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_tree
+#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_tree
 msgid "Follow-up Steps"
-msgstr "خطوات المتابعة\n"
+msgstr "خطوات المتابعة"
 
 #. module: om_account_followup
 #: code:addons/om_account_followup/wizard/followup_print.py:0
@@ -661,28 +680,27 @@ msgstr ""
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_graph
 msgid "Follow-up lines"
-msgstr "خطوط المتابعة\n"
+msgstr "خطوط المتابعة"
 
 #. module: om_account_followup
-#: model:ir.actions.act_window,name:om_account_followup.action_followup_stat
-#: model:ir.ui.menu,name:om_account_followup.menu_action_followup_stat_follow
+#: model:ir.actions.act_window,name:om_account_followup.action_followup_stat model:ir.ui.menu,name:om_account_followup.menu_action_followup_stat_follow
 msgid "Follow-ups Analysis"
-msgstr "تحليل المتابعات\n"
+msgstr "تحليل المتابعات"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Follow-ups Sent"
-msgstr "المتابعات المرسلة\n"
+msgstr "المتابعات المرسلة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "Follow-ups To Do"
-msgstr "المتابعات الواجب القيام بها\n"
+msgstr "المتابعات الواجب القيام بها"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "Followup Level"
-msgstr ""
+msgstr "مستوى المتابعة"
 
 #. module: om_account_followup
 #: model_terms:ir.actions.act_window,help:om_account_followup.action_om_account_followup_definition_form
@@ -692,70 +710,56 @@ msgid ""
 "                    possible to use print and e-mail templates to send specific\n"
 "                    messages to\n"
 "                    the customer."
-msgstr ""
+msgstr "لكل خطوة، حدد الإجراءات المطلوب اتخاذها والمهلة بالأيام. يمكن استخدام قوالب الطباعة والبريد الإلكتروني لإرسال رسائل محددة إلى العميل."
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_followup_line__sequence
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_sequence
-#: model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_sequence
+#: model:ir.model.fields,help:om_account_followup.field_followup_line__sequence model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_sequence model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_sequence
 msgid "Gives the sequence order when displaying a list of follow-up lines."
-msgstr "يعطي ترتيب التسلسل عند عرض قائمة سطور المتابعة.\n"
+msgstr "يعطي ترتيب التسلسل عند عرض قائمة سطور المتابعة."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Group By"
-msgstr ""
+msgstr "تجميع حسب"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
-msgid ""
-"He said the problem was temporary and promised to pay 50% before 15th of "
-"May, balance before 1st of July."
-msgstr ""
-"قال إن المشكلة مؤقتة ووعد بدفع 50٪ قبل 15 مايو ، الرصيد قبل الأول من "
-"يوليو.\n"
+msgid "He said the problem was temporary and promised to pay 50% before 15th of May, balance before 1st of July."
+msgstr "قال إن المشكلة مؤقتة ووعد بدفع 50٪ قبل 15 مايو ، الرصيد قبل الأول من يوليو."
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__id
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__id model:ir.model.fields,field_description:om_account_followup.field_followup_line__id model:ir.model.fields,field_description:om_account_followup.field_followup_print__id model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__id model:ir.model.fields,field_description:om_account_followup.field_followup_stat__id model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__id
 msgid "ID"
-msgstr ""
+msgstr "المعرف"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
-msgid ""
-"If not specified by the latest follow-up level, it will send from the "
-"default email template"
-msgstr ""
-"إذا لم يتم تحديده بواسطة مستوى المتابعة الأخير ، فسيتم إرساله من قالب البريد"
-" الإلكتروني الافتراضي\n"
+msgid "If not specified by the latest follow-up level, it will send from the default email template"
+msgstr "إذا لم يتم تحديده بواسطة مستوى المتابعة الأخير ، فسيتم إرساله من قالب البريد الإلكتروني الافتراضي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Including journal entries marked as a litigation"
-msgstr ""
+msgstr "بما في ذلك قيود اليومية المحددة كمتنازع عليها"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__invoice_partner_id
 msgid "Invoice Address"
-msgstr ""
+msgstr "عنوان الفاتورة"
 
 #. module: om_account_followup
-#: code:addons/om_account_followup/models/partner.py:0
-#: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
+#. odoo-python
+#: code:addons/om_account_followup/models/partner.py:0 model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 #, python-format
 msgid "Invoice Date"
-msgstr ""
+msgstr "تاريخ الفاتورة"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid "Invoices Reminder"
-msgstr ""
+msgstr "تذكير بالفواتير"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_account_move_line
@@ -763,92 +767,76 @@ msgid "Journal Item"
 msgstr "عنصر اليومية"
 
 #. module: om_account_followup
-#: model:ir.actions.act_window,name:om_account_followup.account_manual_reconcile_action
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
+#: model:ir.actions.act_window,name:om_account_followup.account_manual_reconcile_action model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
 msgid "Journal Items to Reconcile"
-msgstr ""
+msgstr "عناصر اليومية المطلوب تسويتها"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup____last_update
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line____last_update
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print____last_update
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results____last_update
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat____last_update
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner____last_update
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup____last_update model:ir.model.fields,field_description:om_account_followup.field_followup_line____last_update model:ir.model.fields,field_description:om_account_followup.field_followup_print____last_update model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results____last_update model:ir.model.fields,field_description:om_account_followup.field_followup_stat____last_update model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner____last_update
 msgid "Last Modified on"
 msgstr ""
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__write_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__write_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__write_uid
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__write_uid
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__write_uid model:ir.model.fields,field_description:om_account_followup.field_followup_line__write_uid model:ir.model.fields,field_description:om_account_followup.field_followup_print__write_uid model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "آخر تحديث بواسطة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__write_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__write_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_print__write_date
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__write_date
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__write_date model:ir.model.fields,field_description:om_account_followup.field_followup_line__write_date model:ir.model.fields,field_description:om_account_followup.field_followup_print__write_date model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "آخر تحديث في"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__date_move_last
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__date_move_last
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__date_move_last model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__date_move_last
 msgid "Last move"
-msgstr ""
+msgstr "آخر حركة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_account_move_line__followup_date
 msgid "Latest Follow-up"
-msgstr "آخر متابعة\n"
+msgstr "آخر متابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_date
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_date
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_date model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_date
 msgid "Latest Follow-up Date"
-msgstr "آخر موعد للمتابعة\n"
+msgstr "آخر موعد للمتابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_level_id
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_level_id
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_level_id model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_level_id
 msgid "Latest Follow-up Level"
-msgstr "آخر موعد للمتابعة\n"
+msgstr "آخر موعد للمتابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_level_id_without_lit
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_level_id_without_lit
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_level_id_without_lit model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_level_id_without_lit
 msgid "Latest Follow-up Level without litigation"
-msgstr "أحدث مستوى للمتابعة بدون تقاضي\n"
+msgstr "أحدث مستوى للمتابعة بدون تقاضي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Latest Follow-up Month"
-msgstr "آخر شهر متابعة\n"
+msgstr "آخر شهر متابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_date
-#: model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_date
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_date model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_date
 msgid "Latest date that the follow-up level of the partner was changed"
-msgstr "آخر تاريخ تم فيه تغيير مستوى المتابعة الخاص بالشريك\n"
+msgstr "آخر تاريخ تم فيه تغيير مستوى المتابعة الخاص بالشريك"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__date_followup
 msgid "Latest follow-up"
-msgstr "أحدث متابعة\n"
+msgstr "أحدث متابعة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__date_followup
 msgid "Latest followup"
-msgstr ""
+msgstr "آخر متابعة"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Lit."
-msgstr ""
+msgstr "نزاع"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
@@ -856,100 +844,91 @@ msgid "Litigation"
 msgstr ""
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__manual_action
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__manual_action model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid "Manual Action"
-msgstr ""
+msgstr "إجراء يدوي"
 
 #. module: om_account_followup
 #: model:ir.actions.act_window,name:om_account_followup.action_customer_followup
 msgid "Manual Follow-Ups"
-msgstr "المتابعة اليدوية\n"
+msgstr "المتابعة اليدوية"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 msgid "Maturity Date"
-msgstr ""
+msgstr "تاريخ الاستحقاق"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__max_followup_id
 msgid "Max Follow Up Level"
-msgstr ""
+msgstr "أقصى مستوى للمتابعة"
 
 #. module: om_account_followup
-#: model:ir.actions.act_window,name:om_account_followup.action_customer_my_followup
-#: model:ir.ui.menu,name:om_account_followup.menu_sale_followup
+#: model:ir.actions.act_window,name:om_account_followup.action_customer_my_followup model:ir.ui.menu,name:om_account_followup.menu_sale_followup
 msgid "My Follow-Ups"
-msgstr "المتابعات الخاصة بي\n"
+msgstr "المتابعات الخاصة بي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "My Follow-ups"
-msgstr "المتابعات الخاصة بي\n"
+msgstr "المتابعات الخاصة بي"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_followup__name
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_sending_results__needprinting
 msgid "Needs Printing"
-msgstr ""
+msgstr "يحتاج إلى طباعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_next_action
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_next_action
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_next_action model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_next_action
 msgid "Next Action"
-msgstr ""
+msgstr "الإجراء التالي"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_next_action_date
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_next_action_date
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_next_action_date model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_next_action_date
 msgid "Next Action Date"
-msgstr ""
+msgstr "تاريخ الإجراء التالي"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "No Responsible"
-msgstr "لا مسؤول\n"
+msgstr "لا مسؤول"
 
 #. module: om_account_followup
 #: model_terms:ir.actions.act_window,help:om_account_followup.account_manual_reconcile_action
 msgid "No journal items found."
-msgstr ""
+msgstr "لم يتم العثور على عناصر يومية."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Not Litigation"
-msgstr ""
+msgstr "غير متنازع عليه"
 
 #. module: om_account_followup
 #: model:ir.model.constraint,message:om_account_followup.constraint_followup_followup_company_uniq
 msgid "Only one follow-up per company is allowed"
-msgstr "يسمح فقط بمتابعة واحدة لكل شركة\n"
+msgstr "يسمح فقط بمتابعة واحدة لكل شركة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_responsible_id
-#: model:ir.model.fields,help:om_account_followup.field_res_users__payment_responsible_id
-msgid ""
-"Optionally you can assign a user to this field, which will make him "
-"responsible for the action."
-msgstr ""
-"اختياريًا ، يمكنك تعيين مستخدم لهذا الحقل ، مما سيجعله مسؤولاً عن الإجراء.\n"
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_responsible_id model:ir.model.fields,help:om_account_followup.field_res_users__payment_responsible_id
+msgid "Optionally you can assign a user to this field, which will make him responsible for the action."
+msgstr "اختياريًا ، يمكنك تعيين مستخدم لهذا الحقل ، مما سيجعله مسؤولاً عن الإجراء."
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Overdue email sent to %s, "
-msgstr ""
+msgstr "تم إرسال بريد إلكتروني بالمتأخرات إلى %s، "
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__partner_id
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__partner_id
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_stat__partner_id model:ir.model.fields,field_description:om_account_followup.field_followup_stat_by_partner__partner_id model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_stat_search
 msgid "Partner"
-msgstr ""
+msgstr "الشريك"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree
@@ -957,218 +936,206 @@ msgid "Partner entries"
 msgstr ""
 
 #. module: om_account_followup
-#: model_terms:ir.ui.view,arch_db:om_account_followup.om_account_followup_stat_by_partner_search
-#: model_terms:ir.ui.view,arch_db:om_account_followup.om_account_followup_stat_by_partner_tree
+#: model_terms:ir.ui.view,arch_db:om_account_followup.om_account_followup_stat_by_partner_search model_terms:ir.ui.view,arch_db:om_account_followup.om_account_followup_stat_by_partner_tree
 msgid "Partner to Remind"
-msgstr ""
+msgstr "الشريك المطلوب تذكيره"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__partner_ids
 msgid "Partners"
-msgstr ""
+msgstr "الشركاء"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.customer_followup_search_view
 msgid "Partners with Overdue Credits"
-msgstr ""
+msgstr "الشركاء ذوو المستحقات المتأخرة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Payment Follow-up"
-msgstr "متابعة الدفع\n"
+msgstr "متابعة الدفع"
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_note
-#: model:ir.model.fields,help:om_account_followup.field_res_users__payment_note
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_note model:ir.model.fields,help:om_account_followup.field_res_users__payment_note
 msgid "Payment Note"
-msgstr ""
+msgstr "ملاحظة الدفع"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_print
 msgid "Print Follow-up & Send Mail to Customers"
-msgstr "متابعة طباعة وإرسال بريد للعملاء\n"
+msgstr "متابعة طباعة وإرسال بريد للعملاء"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Print Overdue Payments"
-msgstr ""
+msgstr "طباعة المدفوعات المتأخرة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Print overdue payments report independent of follow-up line"
-msgstr "طباعة تقرير المدفوعات المتأخرة بشكل مستقل عن خط المتابعة\n"
+msgstr "طباعة تقرير المدفوعات المتأخرة بشكل مستقل عن خط المتابعة"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__description
 msgid "Printed Message"
-msgstr ""
+msgstr "الرسالة المطبوعة"
 
 #. module: om_account_followup
-#: code:addons/om_account_followup/models/partner.py:0
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Printed overdue payments report"
-msgstr ""
+msgstr "تمت طباعة تقرير المدفوعات المتأخرة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 msgid "Ref"
-msgstr ""
+msgstr "المرجع"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "Reference"
-msgstr ""
+msgstr "المرجع"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_report_om_account_followup_report_followup
 msgid "Report Followup"
-msgstr ""
+msgstr "تقرير المتابعة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Responsible of credit collection"
-msgstr "مسؤول عن تحصيل الائتمان\n"
+msgstr "مسؤول عن تحصيل الائتمان"
 
 #. module: om_account_followup
 #: model:ir.model,name:om_account_followup.model_followup_sending_results
 msgid "Results from the sending of the different letters and emails"
-msgstr ""
+msgstr "نتائج إرسال الخطابات ورسائل البريد الإلكتروني المختلفة"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_filter
 msgid "Search Follow-up"
-msgstr "متابعة البحث\n"
+msgstr "متابعة البحث"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__email_conf
 msgid "Send Email Confirmation"
-msgstr ""
+msgstr "إرسال تأكيد بالبريد الإلكتروني"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__partner_lang
 msgid "Send Email in Partner Language"
-msgstr ""
+msgstr "إرسال البريد الإلكتروني بلغة الشريك"
 
 #. module: om_account_followup
 #: model:ir.actions.act_window,name:om_account_followup.action_om_account_followup_print
 msgid "Send Follow-Ups"
-msgstr "إرسال المتابعات\n"
+msgstr "إرسال المتابعات"
 
 #. module: om_account_followup
 #: model:ir.ui.menu,name:om_account_followup.om_account_followup_print_menu
 msgid "Send Letters and Emails"
-msgstr "إرسال الرسائل والبريد الإلكتروني\n"
+msgstr "إرسال الرسائل والبريد الإلكتروني"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/wizard/followup_print.py:0
 #, python-format
 msgid "Send Letters and Emails: Actions Summary"
-msgstr "إرسال الرسائل ورسائل البريد الإلكتروني: ملخص الإجراءات\n"
+msgstr "إرسال الرسائل ورسائل البريد الإلكتروني: ملخص الإجراءات"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "Send Overdue Email"
-msgstr ""
+msgstr "إرسال بريد إلكتروني بالمتأخرات"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_line__send_letter
 msgid "Send a Letter"
-msgstr ""
+msgstr "إرسال خطاب"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid "Send a Letter or Email"
-msgstr ""
+msgstr "إرسال خطاب أو بريد إلكتروني"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__send_email
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__send_email model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid "Send an Email"
-msgstr ""
+msgstr "إرسال بريد إلكتروني"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_print
 msgid "Send emails and generate letters"
-msgstr "إرسال رسائل البريد الإلكتروني وإنشاء الرسائل\n"
+msgstr "إرسال رسائل البريد الإلكتروني وإنشاء الرسائل"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_print
 msgid "Send follow-ups"
-msgstr "إرسال المتابعات\n"
+msgstr "إرسال المتابعات"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__sequence
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_sequence
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_sequence
+#: model:ir.model.fields,field_description:om_account_followup.field_followup_line__sequence model:ir.model.fields,field_description:om_account_followup.field_res_partner__latest_followup_sequence model:ir.model.fields,field_description:om_account_followup.field_res_users__latest_followup_sequence
 msgid "Sequence"
-msgstr ""
+msgstr "التسلسل"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__summary
 msgid "Summary"
-msgstr ""
+msgstr "الملخص"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_sending_results
 msgid "Summary of actions"
-msgstr ""
+msgstr "ملخص الإجراءات"
 
 #. module: om_account_followup
 #: model:ir.model.fields,field_description:om_account_followup.field_followup_print__test_print
 msgid "Test Print"
-msgstr ""
+msgstr "طباعة تجريبية"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "The"
-msgstr ""
+msgstr "في"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/report/followup_print.py:0
 #, python-format
-msgid ""
-"The followup plan defined for the current company does not have any followup"
-" action."
-msgstr "لا تتضمن خطة المتابعة المحددة للشركة الحالية أي إجراء متابعة.\n"
+msgid "The followup plan defined for the current company does not have any followup action."
+msgstr "لا تتضمن خطة المتابعة المحددة للشركة الحالية أي إجراء متابعة."
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_level_id
-#: model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_level_id
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_level_id model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_level_id
 msgid "The maximum follow-up level"
-msgstr "أقصى مستوى للمتابعة\n"
+msgstr "أقصى مستوى للمتابعة"
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_level_id_without_lit
-#: model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_level_id_without_lit
-msgid ""
-"The maximum follow-up level without taking into account the account move "
-"lines with litigation"
-msgstr ""
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__latest_followup_level_id_without_lit model:ir.model.fields,help:om_account_followup.field_res_users__latest_followup_level_id_without_lit
+msgid "The maximum follow-up level without taking into account the account move lines with litigation"
+msgstr "أقصى مستوى للمتابعة دون احتساب بنود القيود المتنازع عليها"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_line__delay
-msgid ""
-"The number of days after the due date of the invoice to wait before sending "
-"the reminder. Could be negative if you want to send a polite alert "
-"beforehand."
-msgstr ""
+msgid "The number of days after the due date of the invoice to wait before sending the reminder. Could be negative if you want to send a polite alert beforehand."
+msgstr "عدد الأيام بعد تاريخ استحقاق الفاتورة التي يجب انتظارها قبل إرسال التذكير. يمكن أن يكون الرقم سالبًا إذا كنت ترغب في إرسال تنبيه ودّي مسبقًا."
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
-msgid ""
-"The partner does not have any accounting entries to print in the overdue "
-"report for the current company."
-msgstr ""
-"ليس لدى الشريك أي قيود محاسبية لطباعتها في تقرير التأخير للشركة الحالية.\n"
+msgid "The partner does not have any accounting entries to print in the overdue report for the current company."
+msgstr "ليس لدى الشريك أي قيود محاسبية لطباعتها في تقرير التأخير للشركة الحالية."
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
 msgid "There is no followup plan defined for the current company."
-msgstr "لا توجد خطة متابعة محددة للشركة الحالية.\n"
+msgstr "لا توجد خطة متابعة محددة للشركة الحالية."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_print
@@ -1177,30 +1144,22 @@ msgid ""
 "                        letters and\n"
 "                        set the manual actions per customer, according to the\n"
 "                        follow-up levels defined."
-msgstr ""
+msgstr "سيقوم هذا الإجراء بإرسال رسائل المتابعة بالبريد الإلكتروني وطباعة الخطابات وتعيين الإجراءات اليدوية لكل عميل، وفقًا لمستويات المتابعة المحددة."
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_print__date
 msgid "This field allow you to select a forecast date to plan your follow-ups"
-msgstr ""
+msgstr "يتيح لك هذا الحقل اختيار تاريخ متوقع لتخطيط المتابعات"
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_next_action
-#: model:ir.model.fields,help:om_account_followup.field_res_users__payment_next_action
-msgid ""
-"This is the next action to be taken.  It will automatically be set when the "
-"partner gets a follow-up level that requires a manual action. "
-msgstr ""
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_next_action model:ir.model.fields,help:om_account_followup.field_res_users__payment_next_action
+msgid "This is the next action to be taken.  It will automatically be set when the partner gets a follow-up level that requires a manual action. "
+msgstr "هذا هو الإجراء التالي المطلوب اتخاذه. يتم تعيينه تلقائيًا عندما يصل الشريك إلى مستوى متابعة يتطلب إجراءً يدويًا. "
 
 #. module: om_account_followup
-#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_next_action_date
-#: model:ir.model.fields,help:om_account_followup.field_res_users__payment_next_action_date
-msgid ""
-"This is when the manual follow-up is needed. The date will be set to the "
-"current date when the partner gets a follow-up level that requires a manual "
-"action. Can be practical to set manually e.g. to see if he keeps his "
-"promises."
-msgstr ""
+#: model:ir.model.fields,help:om_account_followup.field_res_partner__payment_next_action_date model:ir.model.fields,help:om_account_followup.field_res_users__payment_next_action_date
+msgid "This is when the manual follow-up is needed. The date will be set to the current date when the partner gets a follow-up level that requires a manual action. Can be practical to set manually e.g. to see if he keeps his promises."
+msgstr "هذا هو موعد المتابعة اليدوية. يتم تعيينه إلى التاريخ الحالي عندما يصل الشريك إلى مستوى متابعة يتطلب إجراءً يدويًا. وقد يكون من المفيد تعيينه يدويًا، مثلًا للتحقق من وفاء العميل بوعوده."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_form
@@ -1214,58 +1173,52 @@ msgid ""
 "                        the\n"
 "                        same customer, the actions of the most\n"
 "                        overdue invoice will be executed."
-msgstr ""
+msgstr "لتذكير العملاء بسداد فواتيرهم، يمكنك تحديد إجراءات مختلفة حسب مدى تأخر العميل. تُجمع هذه الإجراءات في مستويات متابعة يتم تفعيلها عندما يمر عدد معين من الأيام على تاريخ استحقاق الفاتورة. وإذا كانت هناك فواتير متأخرة أخرى للعميل نفسه، فسيتم تنفيذ إجراءات الفاتورة الأكثر تأخرًا."
 
 #. module: om_account_followup
-#: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
+#: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
 msgid "Total credit"
-msgstr ""
+msgstr "إجمالي الدائن"
 
 #. module: om_account_followup
-#: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree
-#: model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
+#: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree model_terms:ir.ui.view,arch_db:om_account_followup.view_move_line_reconcile_tree
 msgid "Total debit"
-msgstr "إجمالي الخصم\n"
+msgstr "إجمالي الخصم"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.report_followup
 msgid "Total:"
-msgstr ""
+msgstr "الإجمالي:"
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__unreconciled_aml_ids
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__unreconciled_aml_ids
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__unreconciled_aml_ids model:ir.model.fields,field_description:om_account_followup.field_res_users__unreconciled_aml_ids
 msgid "Unreconciled Aml"
-msgstr ""
+msgstr "بنود القيود غير المسوّاة"
 
 #. module: om_account_followup
 #: model:mail.template,name:om_account_followup.email_template_om_account_followup_level2
 msgid "Urging payment follow-up reminder email"
-msgstr ""
+msgstr "رسالة تذكير عاجلة لمتابعة الدفع"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_line__send_letter
 msgid "When processing, it will print a letter"
-msgstr ""
+msgstr "عند المعالجة، سيتم طباعة خطاب"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_line__send_email
 msgid "When processing, it will send an email"
-msgstr ""
+msgstr "عند المعالجة، سيتم إرسال بريد إلكتروني"
 
 #. module: om_account_followup
 #: model:ir.model.fields,help:om_account_followup.field_followup_line__manual_action
-msgid ""
-"When processing, it will set the manual action to be taken for that "
-"customer. "
-msgstr ""
+msgid "When processing, it will set the manual action to be taken for that customer. "
+msgstr "عند المعالجة، سيتم تعيين الإجراء اليدوي المطلوب لهذا العميل. "
 
 #. module: om_account_followup
-#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_earliest_due_date
-#: model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_earliest_due_date
+#: model:ir.model.fields,field_description:om_account_followup.field_res_partner__payment_earliest_due_date model:ir.model.fields,field_description:om_account_followup.field_res_users__payment_earliest_due_date
 msgid "Worst Due Date"
-msgstr ""
+msgstr "أقدم تاريخ استحقاق"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
@@ -1275,27 +1228,25 @@ msgid ""
 "                            use the following keywords in the text. Don't\n"
 "                            forget to translate in all languages you installed\n"
 "                            using to top right icon."
-msgstr ""
+msgstr "اكتب هنا مقدمة الخطاب وفقًا لمستوى المتابعة. يمكنك استخدام الكلمات المفتاحية التالية في النص. لا تنسَ الترجمة إلى جميع اللغات المثبتة باستخدام الأيقونة الموجودة في الزاوية العلوية."
 
 #. module: om_account_followup
 #: code:addons/om_account_followup/models/partner.py:0
 #, python-format
-msgid ""
-"You became responsible to do the next action for the payment follow-up of"
-msgstr "أصبحت مسؤولاً عن القيام بالإجراء التالي لمتابعة الدفع\n"
+msgid "You became responsible to do the next action for the payment follow-up of"
+msgstr "أصبحت مسؤولاً عن القيام بالإجراء التالي لمتابعة الدفع"
 
 #. module: om_account_followup
+#. odoo-python
 #: code:addons/om_account_followup/models/followup.py:0
 #, python-format
-msgid ""
-"Your description is invalid, use the right legend or %% if you want to use "
-"the percent character."
-msgstr ""
+msgid "Your description is invalid, use the right legend or %% if you want to use the percent character."
+msgstr "الوصف غير صالح، استخدم الرموز الصحيحة أو %% إذا كنت تريد استخدام علامة النسبة المئوية."
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
 msgid "days overdue, do the following actions:"
-msgstr ""
+msgstr "أيام تأخير، قم بتنفيذ الإجراءات التالية:"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_followup_line_form
@@ -1305,9 +1256,241 @@ msgstr ""
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_om_account_followup_print
 msgid "or"
-msgstr ""
+msgstr "أو"
 
 #. module: om_account_followup
 #: model_terms:ir.ui.view,arch_db:om_account_followup.view_partner_inherit_followup_form
 msgid "⇾ Mark as Done"
+msgstr "⇾ تحديد كمنتهٍ"
+
+#. module: om_account_followup
+#: model:mail.template,body_html:om_account_followup.email_template_om_account_followup_level0
+msgid ""
+"<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"\n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
+"    <p>\n"
+"    Exception made if there was a mistake of ours, it seems that the following amount stays unpaid. Please, take\n"
+"appropriate measures in order to carry out this payment in the next 8 days.\n"
+"\n"
+"Would your payment have been carried out after this mail was sent, please ignore this message. Do not hesitate to\n"
+"contact our accounting department.  \n"
+"\n"
+"    </p>\n"
+"<br/>\n"
+"Best Regards,\n"
+"<br/>\n"
+"   <br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
 msgstr ""
+"<div dir=\"rtl\" style=\"direction: rtl; text-align: right; font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"\n"
+"    <p>السادة/ <t t-out=\"object.name\"/>،</p>\n"
+"    <p>\n"
+"    ما لم يكن هناك خطأ من جانبنا، يبدو أن المبلغ التالي لم يُسدد بعد. نرجو اتخاذ اللازم لسداد هذا المبلغ خلال 8 أيام.\n"
+"إذا كنتم قد سددتم المبلغ بعد إرسال هذه الرسالة، فنرجو تجاهلها. ولا تترددوا في التواصل مع قسم الحسابات لدينا.\n"
+"    </p>\n"
+"<br/>\n"
+"وتفضلوا بقبول فائق الاحترام،\n"
+"<br/>\n"
+"   <br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
+
+#. module: om_account_followup
+#: model:mail.template,body_html:om_account_followup.email_template_om_account_followup_level2
+msgid ""
+"<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
+"    <p>\n"
+"    Despite several reminders, your account is still not settled.\n"
+"Unless full payment is made in next 8 days, legal action for the recovery of the debt will be taken without\n"
+"further notice.\n"
+"I trust that this action will prove unnecessary and details of due payments is printed below.\n"
+"In case of any queries concerning this matter, do not hesitate to contact our accounting department.\n"
+"</p>\n"
+"<br/>\n"
+"Best Regards,\n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div dir=\"rtl\" style=\"direction: rtl; text-align: right; font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>السادة/ <t t-out=\"object.name\"/>،</p>\n"
+"    <p>\n"
+"    على الرغم من إرسال عدة تذكيرات، لم تتم تسوية حسابكم حتى الآن.\n"
+"ما لم يتم سداد المبلغ بالكامل خلال 8 أيام، فسيتم اتخاذ الإجراءات القانونية لتحصيل الدين دون إشعار آخر.\n"
+"نأمل ألا تكون هناك حاجة إلى هذا الإجراء، وتجدون أدناه تفاصيل المدفوعات المستحقة.\n"
+"في حال وجود أي استفسار بهذا الشأن، لا تترددوا في التواصل مع قسم الحسابات لدينا.\n"
+"    </p>\n"
+"<br/>\n"
+"وتفضلوا بقبول فائق الاحترام،\n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
+
+#. module: om_account_followup
+#: model:mail.template,body_html:om_account_followup.email_template_om_account_followup_default
+msgid ""
+"<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
+"    <p>\n"
+"    Exception made if there was a mistake of ours, it seems that the following amount stays unpaid. Please, take\n"
+"appropriate measures in order to carry out this payment in the next 8 days.\n"
+"Would your payment have been carried out after this mail was sent, please ignore this message. Do not hesitate to\n"
+"contact our accounting department.\n"
+"    </p>\n"
+"<br/>\n"
+"Best Regards,\n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"<br/>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div dir=\"rtl\" style=\"direction: rtl; text-align: right; font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>السادة/ <t t-out=\"object.name\"/>،</p>\n"
+"    <p>\n"
+"    ما لم يكن هناك خطأ من جانبنا، يبدو أن المبلغ التالي لم يُسدد بعد. نرجو اتخاذ اللازم لسداد هذا المبلغ خلال 8 أيام.\n"
+"إذا كنتم قد سددتم المبلغ بعد إرسال هذه الرسالة، فنرجو تجاهلها. ولا تترددوا في التواصل مع قسم الحسابات لدينا.\n"
+"    </p>\n"
+"<br/>\n"
+"وتفضلوا بقبول فائق الاحترام،\n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"<br/>\n"
+"</div>\n"
+"            "
+
+#. module: om_account_followup
+#: model:mail.template,body_html:om_account_followup.email_template_om_account_followup_level1
+msgid ""
+"<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>Dear <t t-out=\"object.name\"/>,</p>\n"
+"   <p>\n"
+"    We are disappointed to see that despite sending a reminder, that your account is now seriously overdue.\n"
+"It is essential that immediate payment is made, otherwise we will have to consider placing a stop on your account\n"
+"which means that we will no longer be able to supply your company with (goods/services).\n"
+"Please, take appropriate measures in order to carry out this payment in the next 8 days.\n"
+"If there is a problem with paying invoice that we are not aware of, do not hesitate to contact our accounting\n"
+"department. so that we can resolve the matter quickly.\n"
+"Details of due payments is printed below.\n"
+" </p>\n"
+"<br/>\n"
+"Best Regards,\n"
+"    \n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"    \n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div dir=\"rtl\" style=\"direction: rtl; text-align: right; font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255); \">\n"
+"    \n"
+"    <p>السادة/ <t t-out=\"object.name\"/>،</p>\n"
+"   <p>\n"
+"    يؤسفنا أن حسابكم أصبح متأخرًا بشكل كبير على الرغم من إرسال تذكير سابق.\n"
+"من الضروري السداد فورًا، وإلا فسنضطر إلى النظر في إيقاف حسابكم، مما يعني أننا لن نتمكن من الاستمرار في تزويد شركتكم بـ (السلع/الخدمات).\n"
+"نرجو اتخاذ اللازم لسداد هذا المبلغ خلال 8 أيام.\n"
+"إذا كانت هناك مشكلة في سداد الفاتورة لسنا على علم بها، فلا تترددوا في التواصل مع قسم الحسابات لدينا حتى نتمكن من حلها سريعًا.\n"
+"تجدون أدناه تفاصيل المدفوعات المستحقة.\n"
+"    </p>\n"
+"<br/>\n"
+"وتفضلوا بقبول فائق الاحترام،\n"
+"    \n"
+"<br/>\n"
+"<br/>\n"
+"<t t-out=\"user.name\"/>\n"
+"    \n"
+"<br/>\n"
+"<br/>\n"
+"\n"
+"<t t-out=\"object.get_followup_table_html()\"/>\n"
+"\n"
+"    <br/>\n"
+"\n"
+"</div>\n"
+"            "
+
+#. module: om_account_followup
+#. odoo-python
+#: code:addons/om_account_followup/wizard/followup_print.py:0
+msgid "Follow-up letter of <i>{followup}</i> will be sent"
+msgstr "سيتم إرسال خطاب المتابعة الخاص بـ <i>{followup}</i>"
+
+#. module: om_account_followup
+#: model_terms:ir.ui.view,arch_db:om_account_followup.account_move_line_partner_tree
+msgid "Partner Entries"
+msgstr "قيود الشريك"
+
+#. module: om_account_followup
+#. odoo-python
+#: code:addons/om_account_followup/models/partner.py:0
+msgid "You became responsible to do the next action for the payment follow-up of <b><a href='#id={id}&view_type=form&model=res.partner'>{name}</a></b>"
+msgstr "أصبحت مسؤولًا عن تنفيذ الإجراء التالي لمتابعة الدفع الخاصة بـ <b><a href='#id={id}&view_type=form&model=res.partner'>{name}</a></b>"

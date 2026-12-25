@@ -9,13 +9,13 @@ Long description of module's purpose
 
     'author': "CubitIt",
     'category': 'Hidden',
-    'version': '0.1',
+    'version': '18.0.0.2',
     'installable': True,
     'application': False,
     'auto_install': False,
     'license': 'LGPL-3',
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
@@ -28,4 +28,9 @@ Long description of module's purpose
         'demo/demo.xml',
     ],
     'images': ['static/description/icon.png'],
+    'assets': {
+        'web.assets_backend': [
+            'base_enhancement/static/src/master_data/*',
+        ],
+    },
 }

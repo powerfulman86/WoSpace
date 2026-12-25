@@ -1,0 +1,101 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_attributes
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_attributes
+msgid "Attributes"
+msgstr "الخصائص"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_contact_tags
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_contact_tags
+msgid "Contact Tags"
+msgstr "علامات جهات الاتصال"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_incoterms
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_incoterms
+msgid "Incoterms"
+msgstr "شروط التسليم الدولية"
+
+#. module: purchase_enhancement
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data
+msgid "Master Data"
+msgstr "البيانات الأساسية"
+
+#. module: purchase_enhancement
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_section_partners
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_payment_terms
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_payment_terms
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_product_categories
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_product_categories
+msgid "Product Categories"
+msgstr "فئات المنتجات"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_product_tags
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_product_tags
+msgid "Product Tags"
+msgstr "علامات المنتجات"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_product_variants
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_product_variants
+msgid "Product Variants"
+msgstr "متغيرات المنتجات"
+
+#. module: purchase_enhancement
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_section_products
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_products
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: purchase_enhancement
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_section_purchasing
+msgid "Purchasing"
+msgstr "المشتريات"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_unit_categories
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_unit_categories
+msgid "Unit Categories"
+msgstr "فئات الوحدات"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_units
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_units
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: purchase_enhancement
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_section_units_of_measure
+msgid "Units of Measure"
+msgstr "وحدات القياس"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_vendor_pricelists
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_vendor_pricelists
+msgid "Vendor Pricelists"
+msgstr "قوائم أسعار الموردين"
+
+#. module: purchase_enhancement
+#: model:ir.actions.act_window,name:purchase_enhancement.action_master_data_vendors
+#: model:ir.ui.menu,name:purchase_enhancement.menu_master_data_vendors
+msgid "Vendors"
+msgstr "الموردون"

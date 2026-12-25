@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Every master data list of the application, for its first user level.
+        The context keys make the standard views read-only; `master_data_readonly` also
+        removes archiving, reordering and the header buttons (see base_enhancement).
+    -->
+    <record id="action_master_data_customers" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_partner_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True, 'search_default_customer': 1}</field>
+    </record>
+
+    <record id="action_master_data_contact_tags" model="ir.actions.act_window">
+        <field name="name">Contact Tags</field>
+        <field name="res_model">res.partner.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="base.view_partner_category_list"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_template_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_variants" model="ir.actions.act_window">
+        <field name="name">Product Variants</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_product_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_categories" model="ir.actions.act_window">
+        <field name="name">Product Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_category_list_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_attributes" model="ir.actions.act_window">
+        <field name="name">Attributes</field>
+        <field name="res_model">product.attribute</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.attribute_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_product_tags" model="ir.actions.act_window">
+        <field name="name">Product Tags</field>
+        <field name="res_model">product.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_tag_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_combo_choices" model="ir.actions.act_window">
+        <field name="name">Combo Choices</field>
+        <field name="res_model">product.combo</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_combo_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_pricelists" model="ir.actions.act_window">
+        <field name="name">Pricelists</field>
+        <field name="res_model">product.pricelist</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product.product_pricelist_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_sales_teams" model="ir.actions.act_window">
+        <field name="name">Sales Teams</field>
+        <field name="res_model">crm.team</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="sales_team.crm_team_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_order_tags" model="ir.actions.act_window">
+        <field name="name">Order Tags</field>
+        <field name="res_model">crm.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="sales_team.sales_team_crm_tag_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_quotation_templates" model="ir.actions.act_window">
+        <field name="name">Quotation Templates</field>
+        <field name="res_model">sale.order.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="sale_management.sale_order_template_view_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_payment_terms" model="ir.actions.act_window">
+        <field name="name">Payment Terms</field>
+        <field name="res_model">account.payment.term</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="account.view_payment_term_tree"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_activity_plans" model="ir.actions.act_window">
+        <field name="name">Activity Plans</field>
+        <field name="res_model">mail.activity.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="mail.mail_activity_plan_view_tree"/>
+        <field name="domain">[('res_model', '=', 'sale.order')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_unit_categories" model="ir.actions.act_window">
+        <field name="name">Unit Categories</field>
+        <field name="res_model">uom.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="uom.product_uom_categ_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <record id="action_master_data_units" model="ir.actions.act_window">
+        <field name="name">Units</field>
+        <field name="res_model">uom.uom</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="uom.product_uom_tree_view"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'master_data_readonly': True}</field>
+    </record>
+
+    <menuitem id="menu_master_data" name="Master Data" parent="sale.sale_menu_root"
+              groups="sales_team.group_sale_salesman" sequence="45"/>
+
+    <menuitem id="menu_master_data_section_partners" name="Partners" parent="menu_master_data" sequence="10"/>
+    <menuitem id="menu_master_data_customers" parent="menu_master_data_section_partners" action="action_master_data_customers" sequence="10"/>
+    <menuitem id="menu_master_data_contact_tags" parent="menu_master_data_section_partners" action="action_master_data_contact_tags" sequence="20"/>
+
+    <menuitem id="menu_master_data_section_products" name="Products" parent="menu_master_data" sequence="20"/>
+    <menuitem id="menu_master_data_products" parent="menu_master_data_section_products" action="action_master_data_products" sequence="10"/>
+    <menuitem id="menu_master_data_product_variants" parent="menu_master_data_section_products" action="action_master_data_product_variants" sequence="20"
+              groups="product.group_product_variant"/>
+    <menuitem id="menu_master_data_product_categories" parent="menu_master_data_section_products" action="action_master_data_product_categories" sequence="30"/>
+    <menuitem id="menu_master_data_attributes" parent="menu_master_data_section_products" action="action_master_data_attributes" sequence="40"
+              groups="product.group_product_variant"/>
+    <menuitem id="menu_master_data_product_tags" parent="menu_master_data_section_products" action="action_master_data_product_tags" sequence="50"/>
+    <menuitem id="menu_master_data_combo_choices" parent="menu_master_data_section_products" action="action_master_data_combo_choices" sequence="60"/>
+    <menuitem id="menu_master_data_pricelists" parent="menu_master_data_section_products" action="action_master_data_pricelists" sequence="70"
+              groups="product.group_product_pricelist"/>
+
+    <menuitem id="menu_master_data_section_sales" name="Sales" parent="menu_master_data" sequence="30"/>
+    <menuitem id="menu_master_data_sales_teams" parent="menu_master_data_section_sales" action="action_master_data_sales_teams" sequence="10"/>
+    <menuitem id="menu_master_data_order_tags" parent="menu_master_data_section_sales" action="action_master_data_order_tags" sequence="20"/>
+    <menuitem id="menu_master_data_quotation_templates" parent="menu_master_data_section_sales" action="action_master_data_quotation_templates" sequence="30"
+              groups="sale_management.group_sale_order_template"/>
+    <menuitem id="menu_master_data_payment_terms" parent="menu_master_data_section_sales" action="action_master_data_payment_terms" sequence="40"/>
+    <menuitem id="menu_master_data_activity_plans" parent="menu_master_data_section_sales" action="action_master_data_activity_plans" sequence="50"/>
+
+    <menuitem id="menu_master_data_section_units_of_measure" name="Units of Measure" parent="menu_master_data" sequence="40"/>
+    <menuitem id="menu_master_data_unit_categories" parent="menu_master_data_section_units_of_measure" action="action_master_data_unit_categories" sequence="10"
+              groups="uom.group_uom"/>
+    <menuitem id="menu_master_data_units" parent="menu_master_data_section_units_of_measure" action="action_master_data_units" sequence="20"
+              groups="uom.group_uom"/>
+</odoo>

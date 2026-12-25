@@ -9,13 +9,13 @@ Long description of module's purpose
 
     'author': "CubitIt",
     'category': 'Sales/Sales',
-    'version': '0.1',
+    'version': '18.0.0.1',
     'installable': True,
     'application': False,
     'auto_install': False,
     'license': 'LGPL-3',
     # any module necessary for this one to work correctly
-    'depends': ['product'],
+    'depends': ['web', 'product'],
 
     # always loaded
     'data': [
@@ -28,4 +28,11 @@ Long description of module's purpose
         'demo/demo.xml',
     ],
     'images': ['static/description/icon.png'],
+    'assets': {
+        'web.assets_backend': [
+            'product_enhancement/static/src/js/list_line_number.js',
+            ('after', 'web/static/src/views/list/list_renderer.xml',
+             'product_enhancement/static/src/xml/list_line_number.xml'),
+        ],
+    },
 }

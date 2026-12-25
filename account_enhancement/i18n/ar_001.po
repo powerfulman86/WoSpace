@@ -1,0 +1,205 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_account_groups
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_account_groups
+msgid "Account Groups"
+msgstr "مجموعات الحسابات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_account_tags
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_account_tags
+msgid "Account Tags"
+msgstr "علامات الحسابات"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_accounts
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_analytic_accounting
+msgid "Analytic Accounting"
+msgstr "المحاسبة التحليلية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_analytic_accounts
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_analytic_accounts
+msgid "Analytic Accounts"
+msgstr "الحسابات التحليلية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_analytic_plans
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_analytic_plans
+msgid "Analytic Plans"
+msgstr "الخطط التحليلية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_asset_categories
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_asset_categories
+msgid "Asset Categories"
+msgstr "فئات الأصول"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_assets_and_budgets
+msgid "Assets and Budgets"
+msgstr "الأصول والموازنات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_bank_accounts
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_bank_accounts
+msgid "Bank Accounts"
+msgstr "الحسابات البنكية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_bank_list
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_bank_list
+msgid "Bank List"
+msgstr "قائمة البنوك"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_banks
+msgid "Banks"
+msgstr "البنوك"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_budgetary_positions
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_budgetary_positions
+msgid "Budgetary Positions"
+msgstr "بنود الموازنة"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_cash_roundings
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_cash_roundings
+msgid "Cash Roundings"
+msgstr "تقريب النقدية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_chart_of_accounts
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_chart_of_accounts
+msgid "Chart of Accounts"
+msgstr "شجرة الحسابات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_currencies
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_currencies
+msgid "Currencies"
+msgstr "العملات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_customers
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_customers
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_distribution_models
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_distribution_models
+msgid "Distribution Models"
+msgstr "نماذج التوزيع"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_fiscal_positions
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_fiscal_positions
+msgid "Fiscal Positions"
+msgstr "الأوضاع المالية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_fiscal_years
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_fiscal_years
+msgid "Fiscal Years"
+msgstr "السنوات المالية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_follow_up_levels
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_follow_up_levels
+msgid "Follow-up Levels"
+msgstr "مستويات المتابعة"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_incoterms
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_incoterms
+msgid "Incoterms"
+msgstr "شروط التسليم الدولية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_journal_groups
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_journal_groups
+msgid "Journal Groups"
+msgstr "مجموعات دفاتر اليومية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_journals
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_journals
+msgid "Journals"
+msgstr "دفاتر اليومية"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data
+msgid "Master Data"
+msgstr "البيانات الأساسية"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_partners
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_payment_terms
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_payment_terms
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_product_categories
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_product_categories
+msgid "Product Categories"
+msgstr "فئات المنتجات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_products
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_reconciliation_models
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_reconciliation_models
+msgid "Reconciliation Models"
+msgstr "نماذج التسوية"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_recurring_templates
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_recurring_templates
+msgid "Recurring Templates"
+msgstr "قوالب المدفوعات المتكررة"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_tax_groups
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_tax_groups
+msgid "Tax Groups"
+msgstr "مجموعات الضرائب"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_taxes
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_taxes
+msgid "Taxes"
+msgstr "الضرائب"
+
+#. module: account_enhancement
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_section_taxes_and_terms
+msgid "Taxes and Terms"
+msgstr "الضرائب والشروط"
+
+#. module: account_enhancement
+#: model:ir.actions.act_window,name:account_enhancement.action_master_data_vendors
+#: model:ir.ui.menu,name:account_enhancement.menu_master_data_vendors
+msgid "Vendors"
+msgstr "الموردون"
